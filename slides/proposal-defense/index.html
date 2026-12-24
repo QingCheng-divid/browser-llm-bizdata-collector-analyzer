@@ -1,31 +1,1849 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>开题答辩 · 基于浏览器插件与大模型的商务数据采集与分析系统设计与实现</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-      color: #1f2937;
-      background: #f8fafc;
-      text-align: center;
-    }
-    main { padding: 2rem; }
-    h1 { margin: 0 0 1rem; font-size: 2rem; }
-    p { margin: 0.5rem 0; color: #475569; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="浙江工商大学本科毕业论文（设计）开题答辩：基于浏览器插件与大模型的商务数据采集与分析系统设计与实现（金理炫）">
+<title>开题答辩 · 基于浏览器插件与大模型的商务数据采集与分析系统设计与实现</title>
+<style>
+/* ============ 基础与主题 ============ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{
+  --ink:#1F4E68;
+  --text:#2D3E50;
+  --muted:#647B8C;
+  --soft:#5B8FA8;
+  --cyan:#36A9E1;
+  --cyan-deep:#237CA5;
+  --line:#CFE4F2;
+  --line-soft:#DEEEF8;
+  --bg-soft:#EAF7FD;
+  --green:#247A5C;
+  --red:#B45353;
+  --orange:#B66A3C;
+  --amber:#A1651F;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  --mono:"Cascadia Mono","Consolas","SFMono-Regular","Menlo",monospace;
+}
+body{
+  background:#081722;
+  color:var(--text);
+  font-family:var(--sans);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid #5FC8F2;outline-offset:2px}
+.icon{width:1em;height:1em;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ============ 舞台与放映控制 ============ */
+#stage{
+  position:fixed;left:50%;top:50%;
+  width:960px;height:540px;
+  transform-origin:center center;
+  background:#fff;
+  overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,.5);
+}
+body.blackout #stage,body.blackout #hud,body.blackout #progress{visibility:hidden}
+#blank{
+  position:fixed;inset:0;z-index:35;background:#000;display:none;place-items:center;
+  color:rgba(255,255,255,.32);font:13px/1.5 var(--sans);letter-spacing:1px;
+}
+body.blackout #blank{display:grid}
+
+#hud{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 16px 12px;pointer-events:none;
+  opacity:.42;transition:opacity .25s ease;
+}
+body:not(.idle) #hud,#hud:hover,#hud:focus-within{opacity:1}
+.hud-title{
+  position:absolute;left:20px;bottom:15px;
+  font:12px/1 var(--sans);color:rgba(255,255,255,.72);letter-spacing:.6px;
+}
+.hud-group{
+  display:flex;align-items:center;gap:2px;pointer-events:auto;
+  background:rgba(9,22,33,.8);border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;padding:4px 6px;backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px rgba(0,0,0,.32);
+}
+.hud-tools{position:absolute;right:20px;bottom:12px}
+.hud-btn{
+  min-width:32px;height:30px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:0 10px;color:#E6F4FC;font:600 12px/1 var(--sans);white-space:nowrap;
+  transition:background .16s ease,color .16s ease;
+}
+.hud-btn:hover{background:rgba(95,200,242,.22);color:#fff}
+.hud-btn:disabled{opacity:.32;cursor:default}
+.hud-btn kbd{
+  font:600 10px/1 var(--sans);color:#8FCBE8;
+  border:1px solid rgba(143,203,232,.4);border-radius:4px;padding:2px 4px;
+}
+.hud-counter{min-width:72px;text-align:center;color:#fff;font:600 12px/1 var(--sans);letter-spacing:1.2px}
+#progress{position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:41}
+#progressBar{display:block;height:100%;width:0;background:linear-gradient(90deg,#5FC8F2,#3BA2DB);transition:width .3s ease}
+body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
+
+/* ============ 幻灯片基础 ============ */
+.slide{
+  position:absolute;inset:0;background:#fff;overflow:hidden;
+  font-family:var(--serif);font-size:15px;line-height:1.7;color:var(--text);
+  visibility:hidden;opacity:0;pointer-events:none;
+  transform:translateY(8px);
+  transition:opacity .32s ease,transform .32s ease,visibility .32s;
+}
+.slide.active{visibility:visible;opacity:1;pointer-events:auto;transform:none;z-index:2}
+.slide .notes{display:none}
+.slide.content::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:224px;
+  background:url(assets/bg-footer.webp) center bottom/100% 100% no-repeat;
+  z-index:0;pointer-events:none;
+}
+.slide.content::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at calc(100% - 58px) 103px,rgba(155,214,243,.34) 0 24px,transparent 25px),
+    radial-gradient(circle at calc(100% - 34px) 78px,rgba(155,214,243,.42) 0 10px,transparent 11px),
+    radial-gradient(circle at 36px 482px,rgba(155,214,243,.36) 0 13px,transparent 14px);
+}
+.skyline{
+  position:absolute;left:164px;bottom:0;width:300px;height:87px;
+  background:url(assets/skyline.svg) center/100% 100% no-repeat;
+  z-index:1;pointer-events:none;
+}
+.layer{position:absolute;inset:0;z-index:3}
+.slide-header{
+  position:absolute;left:42px;right:42px;top:17px;height:42px;
+  display:flex;align-items:center;gap:14px;z-index:6;
+}
+.badge{
+  width:64px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,#5AC8EF,#2FA2DB);
+  color:#fff;font:700 17px/1 var(--sans);letter-spacing:.5px;
+  display:grid;place-items:center;
+  box-shadow:0 4px 12px rgba(54,169,225,.28);
+}
+.slide-header h2{
+  margin:0;color:var(--ink);font:700 25px/1.1 var(--serif);letter-spacing:.3px;white-space:nowrap;
+}
+.section-label{
+  margin-left:auto;padding-bottom:2px;
+  font:400 12px/1 var(--sans);color:var(--soft);letter-spacing:.6px;white-space:nowrap;
+}
+.header-rule{
+  position:absolute;left:42px;right:42px;top:72px;height:2px;z-index:6;pointer-events:none;
+  background:linear-gradient(90deg,rgba(54,169,225,.5),rgba(194,226,243,.8));
+}
+.header-rule::after{
+  content:"";position:absolute;right:-2px;top:-7px;width:15px;height:15px;border-radius:50%;
+  background:#E4F3FC;border:2px solid #BFDFF2;
+}
+.card{
+  position:absolute;background:rgba(255,255,255,.9);
+  border:1.5px solid rgba(31,78,104,.14);border-radius:16px;
+  box-shadow:0 8px 22px rgba(31,78,104,.08);
+  backdrop-filter:blur(2px);
+}
+.ico{
+  width:42px;height:42px;border-radius:50%;flex:none;
+  display:grid;place-items:center;font-size:22px;color:#2C9AD5;
+  background:radial-gradient(circle at 35% 30%,#F6FCFF,#E4F5FD 68%,#D6EEFB);
+  box-shadow:inset 0 0 0 1px rgba(54,169,225,.12);
+}
+.ico.g{color:#2A8E80;background:radial-gradient(circle at 35% 30%,#F3FCF9,#DDF3EE 70%,#D1EDE6);box-shadow:inset 0 0 0 1px rgba(42,142,128,.12)}
+.ico.r{color:#B45353;background:radial-gradient(circle at 35% 30%,#FEF6F6,#F8E7E7 70%,#F3DADA);box-shadow:inset 0 0 0 1px rgba(180,83,83,.1)}
+.ico.s{width:38px;height:38px;font-size:20px}
+
+/* ============ 封面 / 目录 / 结束页 ============ */
+.cover-bg{position:absolute;left:0;bottom:0;width:960px;height:auto;z-index:0;pointer-events:none}
+.cover .brand{position:absolute;left:48px;top:26px;width:68px;height:68px;object-fit:contain;z-index:3}
+.cover .wordmark{position:absolute;left:128px;top:34px;width:230px;height:42px;object-fit:fill;z-index:3}
+.brand-sub{
+  position:absolute;left:128px;top:80px;z-index:3;
+  font:700 10px/1.2 var(--sans);color:#5B8FA8;letter-spacing:1px;white-space:nowrap;
+}
+.cover-tag{
+  position:absolute;right:50px;top:42px;z-index:3;
+  font:700 14px/1.2 var(--sans);color:#647B8C;letter-spacing:.5px;
+}
+.hero-circles{
+  position:absolute;left:0;top:112px;width:100%;z-index:3;
+  display:flex;justify-content:center;gap:6px;
+}
+.hero-circle{
+  width:102px;height:102px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;
+  font:700 46px/1 var(--serif);
+  background:linear-gradient(180deg,#5FCBF1 0%,#3BB4E4 52%,#2A9BD4 100%);
+  box-shadow:0 10px 20px rgba(54,169,225,.25),inset 0 1px 0 rgba(255,255,255,.38);
+  text-shadow:0 2px 4px rgba(20,90,130,.18);
+}
+.cover-title{
+  position:absolute;left:0;top:230px;width:100%;margin:0;z-index:3;
+  text-align:center;color:var(--ink);font:700 28px/1.55 var(--serif);letter-spacing:.5px;
+}
+.cover-subtitle{
+  position:absolute;left:0;top:330px;width:100%;z-index:3;
+  text-align:center;color:#4A8CA8;font:400 14px/1.4 var(--sans);letter-spacing:1.5px;
+}
+.info-pill{
+  position:absolute;top:446px;height:44px;z-index:3;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.8);border:1px solid #D3E9F6;border-radius:8px;
+  color:var(--ink);font:700 14px/1 var(--sans);letter-spacing:.3px;
+  box-shadow:0 4px 10px rgba(31,78,104,.06);
+  backdrop-filter:blur(2px);
+}
+
+/* 目录页 */
+.toc-title{
+  position:absolute;left:0;top:18px;width:100%;margin:0;z-index:3;
+  text-align:center;color:#1A1A1A;font:700 40px/1.2 var(--serif);letter-spacing:4px;
+}
+.toc-en{
+  position:absolute;left:0;top:80px;width:100%;z-index:3;
+  text-align:center;color:#72BFE0;font:700 18px/1.2 var(--sans);letter-spacing:2.5px;
+}
+.toc-card{
+  position:absolute;width:335px;height:88px;z-index:3;
+  display:flex;align-items:stretch;text-align:left;overflow:hidden;
+  background:rgba(255,255,255,.9);border:1.5px solid rgba(31,78,104,.13);border-radius:13px;
+  box-shadow:0 10px 24px rgba(31,78,104,.1);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.toc-card:hover{transform:translateY(-2px);border-color:#9FD5EE;box-shadow:0 14px 28px rgba(31,78,104,.16)}
+.toc-no{
+  width:62px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(160deg,#5CC8EF,#2B9FD9);
+  color:#fff;font:700 25px/1 var(--sans);letter-spacing:.5px;
+}
+.toc-text{display:flex;flex-direction:column;justify-content:center;padding:0 16px 0 18px;min-width:0}
+.toc-text strong{font:700 20px/1.3 var(--serif);color:var(--ink);letter-spacing:.3px}
+.toc-text em{margin-top:5px;font:400 12px/1.4 var(--sans);color:var(--muted);font-style:normal;letter-spacing:.3px}
+
+/* 结束页 */
+.closing .brand{left:56px;top:30px;width:62px;height:62px}
+.closing .wordmark{left:132px;top:38px;width:216px;height:40px}
+.closing .closing-sub{
+  position:absolute;left:132px;top:82px;z-index:3;
+  font:400 12px/1.2 var(--sans);color:#647B8C;letter-spacing:.4px;
+}
+.closing .hero-circles{top:130px;gap:8px}
+.closing .hero-circle{width:100px;height:100px;font-size:44px}
+.closing-title{
+  position:absolute;left:0;top:250px;width:100%;margin:0;z-index:3;
+  text-align:center;color:var(--ink);font:700 28px/1.3 var(--serif);letter-spacing:1px;
+}
+.closing-topic{
+  position:absolute;left:0;top:310px;width:100%;z-index:3;
+  text-align:center;color:#647B8C;font:400 16px/1.5 var(--serif);letter-spacing:.3px;
+}
+.closing-pill{
+  position:absolute;left:320px;top:438px;width:320px;height:40px;z-index:3;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.82);border:1px solid #D3E9F6;border-radius:8px;
+  color:var(--ink);font:700 13px/1 var(--sans);letter-spacing:.4px;
+  box-shadow:0 4px 10px rgba(31,78,104,.06);
+}
+
+/* ============ 第 3 页：选题背景 ============ */
+.s3-banner{
+  position:absolute;left:48px;top:85px;width:864px;height:48px;
+  display:grid;place-items:center;padding:0 18px;text-align:center;
+  background:linear-gradient(90deg,#E9F6FD,#F3FAFE);
+  border:1.5px solid #C4E4F5;border-radius:8px;
+  color:var(--ink);font:700 15px/1.4 var(--sans);letter-spacing:.2px;
+}
+.s3-card{top:152px;width:271px;height:208px;padding:20px 22px}
+.s3-card .ico{position:absolute;left:22px;top:24px}
+.s3-card h3{margin:6px 0 0 56px;font:700 21px/1.4 var(--serif);color:var(--ink);letter-spacing:.3px}
+.s3-card p{margin:22px 0 0;font:400 15px/1.78 var(--serif);color:var(--text)}
+.s3-card .tag{
+  position:absolute;left:22px;bottom:17px;
+  padding:4px 14px;border-radius:7px;background:#E9F6FD;
+  color:var(--ink);font:700 13px/1.5 var(--sans);letter-spacing:.2px;
+}
+.s3-value{
+  position:absolute;left:42px;top:372px;width:872px;height:60px;
+  display:flex;align-items:center;gap:10px;padding:0 18px;
+  background:#E9F6FC;border:1.5px solid #C4E4F5;border-radius:8px;
+}
+.s3-value .ico{width:30px;height:30px;font-size:18px;background:#D9F0FB;box-shadow:none}
+.s3-value p{margin:0;font:400 14.5px/1.55 var(--serif);color:var(--ink)}
+.s3-value strong{font-weight:700}
+
+/* ============ 第 4 页：选题依据 ============ */
+.s4-chart{left:52px;top:86px;width:548px;height:374px;padding:16px 20px}
+.s4-chart h3{margin:0 0 4px;font:700 18px/1.4 var(--serif);color:var(--ink);letter-spacing:.3px}
+.s4-chart img{display:block;width:504px;height:auto;margin:4px auto 0}
+.s4-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.s4-stat{
+  height:46px;border-radius:8px;background:#EAF7FD;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.s4-stat strong{font:700 22px/1 var(--sans);color:#36A9E1;letter-spacing:.3px}
+.s4-stat span{margin-top:3px;font:400 12px/1 var(--sans);color:var(--muted)}
+.s4-note{margin:10px 0 0;font:400 11px/1.55 var(--sans);color:var(--muted)}
+.s4-side{left:616px;width:296px;height:176px;padding:14px 20px}
+.s4-side .head{display:flex;align-items:center;gap:10px}
+.s4-side h3{margin:0;font:700 19px/1.3 var(--serif);color:var(--ink);letter-spacing:.2px}
+.s4-side p{margin:8px 0 0;font:400 14px/1.75 var(--serif);color:var(--text)}
+.s4-side strong{font-weight:700}
+
+/* ============ 第 5 页：四条脉络 ============ */
+.s5-card{width:421px;height:174px;padding:14px 18px}
+.s5-card .head{display:flex;align-items:center;gap:9px}
+.s5-card h3{margin:0;font:700 18px/1.4 var(--serif);color:var(--ink);letter-spacing:.2px}
+.s5-card p{margin:7px 0 0;font:400 13px/1.72 var(--serif);color:var(--text)}
+.s5-card .limit{margin:6px 0 0;font:700 12px/1.5 var(--sans);color:var(--orange)}
+
+/* ============ 第 6 页：三处断点 ============ */
+.s6-chev{
+  position:absolute;top:90px;height:58px;width:254px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;text-align:center;padding-right:8px;
+  background:linear-gradient(135deg,#61C8EF,#35A7DD);
+  clip-path:polygon(12% 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);
+}
+.s6-chev strong{font:700 19px/1.15 var(--serif);letter-spacing:.5px}
+.s6-chev span{margin-top:3px;font:400 11px/1.2 var(--sans);color:#F2FBFF;letter-spacing:.2px}
+.s6-card{top:170px;width:278px;height:202px;padding:18px 20px;border-radius:14px}
+.s6-card::before{
+  content:"";position:absolute;left:-1.5px;right:-1.5px;top:-1.5px;height:5px;
+  border-radius:14px 14px 0 0;background:var(--bar,#4DB8E8);
+}
+.s6-card h3{margin:4px 0 8px;font:700 18px/1.35 var(--serif);color:var(--ink)}
+.s6-card p{margin:0;font:400 14px/1.82 var(--serif);color:var(--text)}
+.s6-cta{
+  position:absolute;left:48px;top:382px;width:864px;height:62px;
+  display:grid;place-items:center;padding:0 24px;text-align:center;
+  border-radius:14px;color:#fff;
+  background:linear-gradient(100deg,#55BFE9,#339BD6);
+  box-shadow:0 10px 24px rgba(54,169,225,.25);
+  font:400 16.5px/1.5 var(--serif);letter-spacing:.2px;
+}
+.s6-cta strong{font-weight:700}
+
+/* ============ 第 7 页：目标与边界 ============ */
+.s7-banner{
+  position:absolute;left:48px;top:86px;width:864px;height:48px;
+  display:flex;align-items:center;padding:0 18px;
+  background:linear-gradient(90deg,#E9F6FD,#F3FAFE);
+  border:1.5px solid #C4E4F5;border-radius:8px;
+  color:var(--ink);font:400 14.5px/1.4 var(--serif);
+}
+.s7-banner strong{font-weight:700;margin-right:4px}
+.s7-left{left:48px;top:150px;width:334px;height:310px;padding:16px 20px}
+.s7-left h3{margin:4px 0 8px;font:700 20px/1.4 var(--serif);color:var(--ink)}
+.s7-item{display:flex;align-items:flex-start;gap:12px;margin-top:12px}
+.s7-item .n{
+  width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,#5CC8EF,#2A9ED9);color:#fff;font:700 15px/1 var(--sans);
+  box-shadow:0 4px 10px rgba(54,169,225,.22);
+}
+.s7-item h4{margin:1px 0 0;font:700 16px/1.4 var(--serif);color:var(--ink)}
+.s7-item p{margin:2px 0 0;font:400 12px/1.55 var(--sans);color:var(--muted)}
+.s7-col{top:150px;width:248px;height:310px;overflow:hidden;padding:0}
+.s7-col header{
+  height:46px;display:flex;align-items:center;gap:8px;padding:0 20px;
+  font:700 18px/1 var(--serif);letter-spacing:.3px;
+}
+.s7-col.ok header{background:#E3F2EA;color:var(--green)}
+.s7-col.no{left:672px;width:240px}
+.s7-col.no header{background:#F8E7E7;color:var(--red)}
+.s7-col ul{list-style:none;margin:0;padding:16px 15px 14px}
+.s7-col li{
+  position:relative;padding-left:13px;margin:0 0 10px;
+  font:400 13.5px/1.75 var(--serif);color:var(--text);
+}
+.s7-col li::before{
+  content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--ink);
+}
+.s7-col li:last-child{margin-bottom:0}
+
+/* ============ 第 8 页：总体架构 ============ */
+.s8-left{left:48px;top:96px;width:408px;height:322px;overflow:hidden;padding:0}
+.s8-left header{
+  height:40px;display:flex;align-items:center;padding:0 18px;
+  background:linear-gradient(135deg,#58C4EC,#329FD8);
+  color:#fff;font:700 18px/1 var(--serif);letter-spacing:.3px;
+}
+.s8-grid{
+  height:calc(100% - 40px);padding:16px 18px;
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center;
+}
+.s8-box{
+  height:88px;border-radius:12px;background:#EAF6FD;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 8px;
+}
+.s8-box strong{font:700 13.5px/1.35 var(--sans);color:var(--ink);letter-spacing:.1px}
+.s8-box span{margin-top:4px;font:400 12px/1.4 var(--sans);color:var(--muted)}
+.s8-top{left:548px;top:86px;width:364px;height:118px;padding:12px 18px}
+.s8-top .head{display:flex;align-items:center;gap:10px}
+.s8-top .ico{width:34px;height:34px;font-size:19px;background:none;box-shadow:none}
+.s8-top h3{margin:0;font:700 17px/1.3 var(--serif);color:var(--ink)}
+.s8-top p{margin:3px 0 0;font:400 13px/1.7 var(--serif);color:var(--text)}
+.s8-down{
+  position:absolute;left:718px;top:202px;width:24px;height:42px;z-index:4;
+  color:#36A9E1;display:grid;place-items:center;font-size:26px;
+}
+.s8-upload{
+  position:absolute;left:560px;top:214px;font:400 10px/1.2 var(--sans);color:var(--muted);letter-spacing:.2px;
+}
+.s8-bottom{left:548px;top:250px;width:364px;height:168px;overflow:hidden;padding:0}
+.s8-bottom header{
+  height:38px;display:flex;align-items:center;padding:0 18px;background:#E1F2FB;
+  color:var(--ink);font:700 17px/1 var(--serif);letter-spacing:.2px;
+}
+.s8-bottom ul{list-style:none;margin:0;padding:9px 18px 8px}
+.s8-bottom li{position:relative;padding-left:12px;margin:0 0 3px;font:400 13px/1.7 var(--serif);color:var(--text)}
+.s8-bottom li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.s8-bottom li:last-child{margin-bottom:0}
+.s8-sub{
+  position:absolute;left:462px;top:280px;width:80px;z-index:4;
+  font:700 11px/1.2 var(--sans);color:#36A9E1;letter-spacing:.2px;
+}
+.s8-swap{
+  position:absolute;left:470px;top:296px;width:64px;height:26px;z-index:4;
+  display:flex;align-items:center;justify-content:center;color:#36A9E1;font-size:26px;
+}
+.s8-banner{
+  position:absolute;left:48px;top:428px;width:864px;height:44px;
+  display:flex;align-items:center;gap:10px;padding:0 18px;
+  background:#E7F5FC;border:1.5px solid #C4E4F5;border-radius:8px;
+  color:var(--ink);font:400 14px/1.45 var(--serif);
+}
+.s8-banner .icon{font-size:20px;color:#2A8E80}
+.s8-banner strong{font-weight:700}
+
+/* ============ 第 9 页：基本内容与指标 ============ */
+.s9-card{width:422px;height:128px;padding:13px 18px}
+.s9-card .head{display:flex;align-items:center;gap:10px}
+.s9-card .n{
+  width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,#5CC8EF,#2A9ED9);color:#fff;font:700 12px/1 var(--sans);
+}
+.s9-card h3{margin:0;font:700 17px/1.3 var(--serif);color:var(--ink);letter-spacing:.2px}
+.s9-card p{margin:6px 0 0;font:400 13px/1.65 var(--serif);color:var(--text)}
+.s9-label{position:absolute;left:48px;top:368px;margin:0;font:700 16px/1.3 var(--serif);color:var(--ink)}
+.s9-stats{position:absolute;left:48px;top:394px;width:864px;height:64px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.s9-stat{
+  border-radius:8px;background:rgba(240,250,255,.92);border:1.5px solid #CDE6F5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.s9-stat strong{font:700 21px/1 var(--sans);color:#36A9E1;letter-spacing:.2px}
+.s9-stat span{margin-top:4px;font:400 12px/1 var(--sans);color:var(--muted)}
+
+/* ============ 第 10 页：模板 DSL ============ */
+.s10-left{left:48px;top:86px;width:372px;height:374px;overflow:hidden;padding:0}
+.s10-left header{
+  height:38px;display:flex;align-items:center;padding:0 18px;
+  background:linear-gradient(135deg,#58C4EC,#329FD8);
+  color:#fff;font:700 17px/1 var(--serif);letter-spacing:.3px;
+}
+.s10-code{
+  margin:10px 14px 0;padding:9px 16px;border-radius:12px;
+  background:#EEF8FD;border:1px solid #D3EBF8;
+  font:400 13px/1.72 var(--sans);color:var(--ink);
+}
+.dsl-row{display:grid;grid-template-columns:132px 1fr;align-items:baseline}
+.dsl-row code{font:600 12.5px/1.72 var(--mono);color:#1F4E68;white-space:pre}
+.dsl-row.sub{padding-left:10px}
+.dsl-row span{font-family:var(--serif);color:var(--ink)}
+.s10-pill{
+  margin:10px 14px 0;height:32px;border-radius:8px;background:#EAF7FD;
+  display:grid;place-items:center;color:var(--ink);font:700 13px/1 var(--sans);letter-spacing:.2px;
+}
+.s10-top{left:444px;top:86px;width:468px;height:176px;padding:13px 20px}
+.s10-top h3{margin:0;font:700 17px/1.4 var(--serif);color:var(--ink);letter-spacing:.2px}
+.s10-flow{display:flex;align-items:center;gap:3px;margin-top:11px}
+.s10-fb{
+  flex:1;height:48px;border-radius:7px;background:#EAF7FD;border:1px solid #D6EDF9;
+  display:grid;place-items:center;text-align:center;padding:0 2px;
+  font:700 11px/1.25 var(--sans);color:var(--ink);
+}
+.s10-arrow{flex:none;width:11px;color:#36A9E1;font:700 17px/1 var(--sans);text-align:center}
+.s10-caption{margin:10px 0 0;text-align:center;font:400 12px/1.4 var(--sans);color:var(--muted)}
+.s10-bottom{left:444px;top:282px;width:468px;height:178px;padding:13px 20px}
+.s10-bottom h3{margin:0;font:700 17px/1.4 var(--serif);color:var(--ink);letter-spacing:.2px}
+.s10-checks{display:grid;grid-template-columns:1fr 1fr;gap:11px 16px;margin-top:13px}
+.chk{display:flex;align-items:center;gap:7px;font:400 12.5px/1.4 var(--serif);color:var(--text)}
+.chk-dot{
+  width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,#4FC2AE,#2E9F94);color:#fff;font-size:10px;
+}
+.chk-dot .icon{stroke-width:2.6}
+
+/* ============ 第 11 页：生成与维护 ============ */
+.s11-steps{position:absolute;left:44px;top:90px;width:872px;height:58px;display:flex;z-index:3}
+.s11-step{
+  flex:1;height:58px;margin-left:-7px;padding:0 8px 0 14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  color:#fff;background:linear-gradient(135deg,#5BC6EE,#35A7DD);
+  clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%,15px 50%);
+}
+.s11-step:first-child{margin-left:0;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%)}
+.s11-step b{font:700 12px/1 var(--sans);letter-spacing:.5px}
+.s11-step span{margin-top:4px;font:700 12.5px/1.15 var(--sans);white-space:nowrap;letter-spacing:.1px}
+.s11-card{top:172px;width:278px;height:250px;padding:20px 22px}
+.s11-card h3{margin:22px 0 8px;font:700 16px/1.4 var(--serif);color:var(--ink);letter-spacing:0}
+.s11-card p{margin:0;font:400 13px/1.8 var(--serif);color:var(--text)}
+.s11-note{position:absolute;left:48px;top:440px;width:864px;margin:0;text-align:center;font:400 11.5px/1.4 var(--sans);color:var(--muted)}
+
+/* ============ 第 12 页：自然语言筛选 ============ */
+.s12-top{left:48px;top:86px;width:864px;height:100px;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.s12-quote{
+  flex:0 0 320px;height:64px;border-radius:10px;background:#E4F4FC;
+  display:grid;place-items:center;color:var(--ink);
+  font:700 17px/1.3 var(--serif);letter-spacing:.2px;
+}
+.s12-arrow{flex:none;color:#36A9E1;font-size:28px;display:grid;place-items:center}
+.s12-cond{
+  flex:1;height:68px;border-radius:10px;background:#F2FAFE;border:1.5px solid #CFE8F6;
+  display:flex;flex-direction:column;justify-content:center;padding:0 14px;
+}
+.s12-cond small{font:400 12.5px/1.5 var(--sans);color:var(--ink)}
+.s12-cond p{margin:2px 0 0;font:400 13px/1.55 var(--serif);color:var(--ink)}
+.s12-flow{position:absolute;left:42px;top:210px;width:876px;height:104px;display:flex;align-items:center;z-index:3}
+.s12-step{
+  flex:1;height:102px;border-radius:12px;background:rgba(255,255,255,.92);
+  border:1.5px solid #CFE4F2;box-shadow:0 6px 14px rgba(31,78,104,.05);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8px;
+}
+.s12-step h3{margin:0;font:700 15px/1.35 var(--serif);color:var(--ink);letter-spacing:.1px}
+.s12-step p{margin:8px 0 0;font:400 11px/1.45 var(--sans);color:var(--muted)}
+.s12-step-a{flex:none;width:17px;text-align:center;color:#36A9E1;font:700 22px/1 var(--sans)}
+.s12-bottom{top:334px;width:274px;height:108px;padding:14px 18px}
+.s12-bottom .pill{
+  display:inline-block;padding:4px 12px;border-radius:6px;background:#E7F5FC;
+  color:var(--ink);font:700 13px/1.4 var(--sans);
+}
+.s12-bottom p{margin:13px 0 0;font:700 13px/1.6 var(--serif);color:var(--text)}
+
+/* ============ 第 13 页：问题与应对 ============ */
+.s13-row{
+  position:absolute;left:48px;width:864px;height:62px;
+  display:grid;grid-template-columns:214px 270px 1fr;align-items:center;gap:0 12px;
+  padding:0 18px;border-radius:10px;
+  background:rgba(255,255,255,.82);border:1px solid rgba(31,78,104,.14);
+  box-shadow:0 4px 12px rgba(31,78,104,.05);
+}
+.s13-row h3{margin:0;font:700 14px/1.4 var(--serif);color:var(--ink);letter-spacing:.1px}
+.s13-row p{margin:0;font:400 12px/1.55 var(--serif);color:var(--text)}
+.s13-row strong{font:700 12px/1.55 var(--sans);color:var(--cyan-deep);letter-spacing:0}
+.s13-note{
+  position:absolute;left:48px;top:436px;width:864px;height:38px;
+  display:grid;place-items:center;border-radius:8px;
+  background:#E9F6FC;border:1.5px solid #C4E4F5;
+  color:var(--ink);font:700 13px/1.3 var(--serif);letter-spacing:.2px;
+}
+
+/* ============ 第 14 页：研究方法 ============ */
+.s14-sub{margin:0;position:absolute;left:48px;top:82px;font:700 16px/1.4 var(--serif);color:var(--ink)}
+.s14-steps{position:absolute;left:48px;top:118px;width:864px;height:48px;display:flex;gap:10px;z-index:3}
+.s14-step{
+  flex:1;height:48px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#57C4ED,#36A8DE);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);
+  font:700 15px/1 var(--sans);letter-spacing:.2px;
+}
+.s14-card{width:422px;height:118px;padding:14px 20px 14px 36px}
+.s14-card::before{
+  content:"";position:absolute;left:18px;top:18px;bottom:18px;width:4px;border-radius:2px;
+  background:linear-gradient(#5CC6EE,#2F9FD8);
+}
+.s14-card h3{margin:0;font:700 17px/1.4 var(--serif);color:var(--ink);letter-spacing:.2px}
+.s14-card p{margin:7px 0 0;font:400 13px/1.75 var(--serif);color:var(--text)}
+
+/* ============ 第 15 页：测试验收 ============ */
+.s15-tests{left:48px;top:86px;width:410px;height:246px;padding:15px 20px}
+.s15-tests h3,.s15-accept h3{margin:0;font:700 18px/1.4 var(--serif);color:var(--ink);letter-spacing:.2px}
+.s15-test{display:flex;align-items:center;gap:12px;margin-top:13px}
+.s15-pill{
+  width:88px;height:38px;flex:none;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#58C4EE,#319FD9);color:#fff;
+  font:700 14px/1 var(--sans);box-shadow:0 5px 12px rgba(54,169,225,.2);
+}
+.s15-test span{font:400 13px/1.5 var(--serif);color:var(--text)}
+.s15-accept{left:474px;top:86px;width:438px;height:246px;padding:15px 20px}
+.s15-accept p{margin:9px 0 0;font:400 14px/1.75 var(--serif);color:var(--text)}
+.s15-accept strong{font-weight:700}
+.s15-kpis{display:flex;gap:12px;margin-top:11px}
+.s15-kpi{
+  flex:1;height:34px;border-radius:6px;background:#E8F5FC;
+  display:grid;place-items:center;font:700 13px/1 var(--sans);color:var(--ink);
+}
+.s15-compare{margin:10px 0 0;font:400 12px/1.65 var(--sans);color:var(--muted)}
+.s15-risk-title{position:absolute;left:48px;top:350px;margin:0;font:700 16px/1.3 var(--serif);color:var(--ink)}
+.s15-risk{top:382px;width:205px;height:78px;padding:8px 10px;text-align:center;border-radius:10px;background:rgba(244,251,254,.94);border:1.5px solid #D3E9F6;box-shadow:0 4px 12px rgba(31,78,104,.05)}
+.s15-risk h4{margin:5px 0 5px;font:700 14px/1.2 var(--sans);color:#36A9E1;letter-spacing:.2px}
+.s15-risk p{margin:0;font:400 11px/1.45 var(--sans);color:var(--text)}
+
+/* ============ 第 16 页：进度安排 ============ */
+.s16-line{position:absolute;left:70px;top:150px;width:820px;height:3px;border-radius:2px;background:linear-gradient(90deg,#86D1F1,#4CB6E4);z-index:2}
+.s16-dot{position:absolute;top:140px;width:23px;height:23px;border-radius:50%;z-index:3;box-shadow:0 0 0 4px rgba(255,255,255,.72),0 4px 10px rgba(54,169,225,.3)}
+.s16-dot.now{background:#E9A24B;box-shadow:0 0 0 4px rgba(255,255,255,.72),0 4px 10px rgba(233,162,75,.35)}
+.s16-dot.next{background:#4FB9E8}
+.s16-current{
+  position:absolute;left:104px;top:181px;width:92px;height:26px;z-index:4;
+  display:grid;place-items:center;border-radius:8px;
+  background:#F9E3C8;color:var(--amber);font:700 13px/1 var(--sans);letter-spacing:.2px;
+  box-shadow:0 3px 8px rgba(180,120,40,.12);
+}
+.s16-card{top:190px;width:204px;height:256px;border-radius:16px;padding:32px 16px 14px}
+.s16-card.now{top:190px;background:rgba(255,248,238,.96);border-color:#EFD2AB;box-shadow:0 8px 22px rgba(180,120,40,.1)}
+.s16-card h3{margin:0;text-align:center;font:700 18px/1.35 var(--serif);color:var(--ink);letter-spacing:.2px}
+.s16-card time{display:block;margin-top:9px;text-align:center;font:700 12px/1.3 var(--sans);color:#36A9E1;letter-spacing:.1px}
+.s16-card p{margin:16px 0 0;font:400 13px/1.82 var(--serif);color:var(--text)}
+
+/* ============ 第 17 页：成果与保障 ============ */
+.s17-left{left:48px;top:86px;width:300px;height:328px;padding:16px 20px}
+.s17-left h3{margin:2px 0 6px;font:700 20px/1.4 var(--serif);color:var(--ink)}
+.s17-item{display:grid;grid-template-columns:26px 1fr;gap:8px 10px;margin-top:10px}
+.s17-item .icon{font-size:22px;color:#36A9E1;margin-top:2px}
+.s17-item h4{margin:0;font:700 15px/1.4 var(--serif);color:var(--ink)}
+.s17-item p{margin:2px 0 0;font:400 12px/1.65 var(--sans);color:var(--muted)}
+.s17-feature{
+  left:366px;width:546px;padding:11px 18px 11px 22px;border-radius:10px;
+  box-shadow:0 6px 18px rgba(31,78,104,.07);
+}
+.s17-feature::before{
+  content:"";position:absolute;left:-1.5px;top:-1.5px;bottom:-1.5px;width:5px;
+  border-radius:10px 0 0 10px;background:linear-gradient(180deg,#5CC6EE,#2F9FD8);
+}
+.s17-feature h3{margin:0;font:700 16px/1.4 var(--serif);color:var(--ink);letter-spacing:.1px}
+.s17-feature p{margin:5px 0 0;font:400 13px/1.72 var(--serif);color:var(--text)}
+.s17-tags{position:absolute;left:48px;top:428px;width:864px;height:32px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;z-index:3}
+.s17-tags span{
+  display:grid;place-items:center;border-radius:8px;background:rgba(232,246,253,.94);
+  color:var(--ink);font:700 13px/1 var(--sans);letter-spacing:.2px;
+}
+
+/* ============ 讲稿侧栏 ============ */
+#notesPanel{
+  position:fixed;top:16px;right:16px;bottom:64px;width:min(420px,calc(100vw - 32px));z-index:45;
+  display:flex;flex-direction:column;
+  background:rgba(8,20,30,.93);border:1px solid rgba(255,255,255,.14);border-radius:16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(14px);color:#E8F4FA;
+  transform:translateX(calc(100% + 28px));opacity:0;pointer-events:none;
+  transition:transform .28s ease,opacity .28s ease;
+}
+#notesPanel.open{transform:none;opacity:1;pointer-events:auto}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px 12px 18px;border-bottom:1px solid rgba(255,255,255,.1);
+  font:600 13px/1.4 var(--sans);color:#BFE4F7;letter-spacing:.4px;
+}
+.panel-close{width:28px;height:28px;border-radius:50%;color:#D7EDF9;font-size:19px;line-height:1;display:grid;place-items:center}
+.panel-close:hover{background:rgba(255,255,255,.12)}
+.panel-body{padding:14px 18px 22px;overflow:auto;font-size:14px;line-height:1.8}
+.panel-body .note-time{font:600 12px/1.4 var(--sans);color:#7FD3F7;margin:0 0 10px;letter-spacing:.5px}
+.panel-body .note-say{margin:0 0 12px;font-family:var(--serif);font-size:15px;line-height:1.85;color:#F2F9FD}
+.panel-body .note-cues{margin:0;padding-left:18px;color:#A9C6D6;font:13px/1.75 var(--sans)}
+.panel-body .note-cues li{margin:5px 0}
+.panel-foot{padding:10px 18px;border-top:1px solid rgba(255,255,255,.08);font:11px/1.5 var(--sans);color:#7F9CAE}
+
+/* ============ 总览 / 帮助遮罩 ============ */
+.overlay{
+  position:fixed;inset:0;z-index:50;background:rgba(6,16,25,.95);backdrop-filter:blur(8px);
+  color:#EAF5FB;overflow:auto;padding:22px 28px 40px;
+}
+.overlay[hidden]{display:none}
+.overlay-head{display:flex;align-items:baseline;gap:12px;max-width:1320px;margin:0 auto 16px}
+.overlay-head h2{margin:0;font:700 20px/1.3 var(--sans);color:#fff;letter-spacing:.5px}
+.overlay-head span{font:400 12px/1.4 var(--sans);color:#9BB9C9}
+.overlay-close{
+  margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  color:#D7EDF9;font-size:20px;line-height:1;background:rgba(255,255,255,.08);
+}
+.overlay-close:hover{background:rgba(255,255,255,.16)}
+.overview-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.thumb{display:flex;flex-direction:column;gap:6px;text-align:left;padding:0;color:#DDEBF4;min-width:0}
+.thumb-frame{
+  position:relative;display:block;width:100%;aspect-ratio:16/9;background:#fff;
+  border-radius:8px;overflow:hidden;border:2px solid transparent;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  transition:border-color .15s ease,transform .15s ease;
+}
+.thumb:hover .thumb-frame,.thumb:focus-visible .thumb-frame{border-color:#5FC8F2;transform:translateY(-2px)}
+.thumb.current .thumb-frame{border-color:#F0B45B}
+.thumb-inner{
+  position:absolute;left:0;top:0;width:960px;height:540px;
+  transform-origin:top left;transform:scale(var(--ts,.3));pointer-events:none;
+}
+.thumb-inner .slide{
+  position:absolute;inset:0;display:block!important;
+  visibility:visible!important;opacity:1!important;transform:none!important;transition:none!important;z-index:1;
+}
+.thumb-inner .notes{display:none!important}
+.thumb-meta{display:flex;gap:8px;align-items:baseline;min-width:0;font:600 12px/1.4 var(--sans)}
+.thumb-no{color:#7FD3F7;flex:none}
+.thumb-title{color:#D6E7F1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.help-card{
+  max-width:680px;margin:7vh auto 0;padding:22px 28px 26px;
+  background:rgba(13,30,44,.96);border:1px solid rgba(255,255,255,.14);border-radius:18px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.help-card h2{margin:0 0 4px;font:700 20px/1.4 var(--sans);color:#fff}
+.help-card > p{margin:0 0 16px;font:12.5px/1.6 var(--sans);color:#9BB9C9}
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font:13.5px/1.6 var(--sans);color:#DCEBF4}
+.help-row{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+.help-row kbd{
+  min-width:56px;text-align:center;padding:3px 8px;border-radius:6px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+  font:600 11.5px/1.4 var(--sans);color:#9EDAF6;white-space:nowrap;
+}
+.help-tip{margin:16px 0 0;padding:10px 14px;border-radius:10px;background:rgba(95,200,242,.1);border:1px solid rgba(95,200,242,.22);font:12.5px/1.65 var(--sans);color:#B9DCEC}
+
+/* ============ 轻提示 ============ */
+#toast{
+  position:fixed;left:50%;bottom:76px;z-index:60;
+  transform:translate(-50%,10px);opacity:0;pointer-events:none;
+  padding:9px 16px;border-radius:999px;
+  background:rgba(8,20,30,.9);border:1px solid rgba(255,255,255,.14);
+  color:#E8F4FA;font:12px/1.4 var(--sans);letter-spacing:.3px;
+  transition:opacity .25s ease,transform .25s ease;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 适配 ============ */
+@media (max-width:980px){
+  .hud-title{display:none}
+}
+@media (max-width:720px){
+  .hud-tools{bottom:54px;right:50%;transform:translateX(50%)}
+  .hud-btn kbd{display:none}
+  .overlay{padding:16px 14px 32px}
+  .help-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide,#hud,.thumb-frame,#notesPanel{transition:none!important}
+}
+
+/* ============ 打印 / PDF 导出 ============ */
+@media print{
+  @page{size:960px 540px;margin:0}
+  html,body{height:auto;background:#fff;overflow:visible}
+  #hud,#progress,#notesPanel,#overview,#helpOverlay,#toast,#blank{display:none!important}
+  #stage{position:static;left:auto;top:auto;width:auto;height:auto;transform:none!important;box-shadow:none;overflow:visible;background:#fff}
+  .slide{
+    position:relative!important;display:block!important;width:960px;height:540px;
+    visibility:visible!important;opacity:1!important;transform:none!important;transition:none!important;
+    break-after:page;page-break-after:always;
+  }
+  .slide:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
 </head>
 <body>
-  <main>
-    <h1>开题答辩</h1>
-    <p>基于浏览器插件与大模型的商务数据采集与分析系统设计与实现</p>
-    <p>金理炫 · 2312190627 · 指导老师：谢波</p>
-    <p>演示文稿待完善。</p>
-  </main>
+
+<!-- SVG 图标库 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 10 4.1-1.8 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="10" y="10" width="4" height="4" rx="1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3Z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3.5 3.5 0 0 0 6 0L5 7ZM19 7l-3 6a3.5 3.5 0 0 0 6 0l-3-6Z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M21 7a5 5 0 0 1-6.8 4.7L6 20l-2-2 8.3-8.2A5 5 0 0 1 17 3l-2.5 2.5 2 2L19 5c.6.6 1.4 1.2 2 2Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 17 5-4 3 3 3-2 5 4"/></symbol>
+  <symbol id="i-check-sq" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4M22 9v6"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+</svg>
+
+<div id="stage" aria-live="polite">
+
+<!-- ==================== 01 封面 ==================== -->
+<section class="slide cover active" data-title="封面：开题答辩" aria-label="第 1 页，共 18 页：封面">
+  <img class="cover-bg" src="assets/bg-cover.webp" alt="">
+  <img class="brand" src="assets/logo.webp" alt="浙江工商大学校徽">
+  <img class="wordmark" src="assets/wordmark.webp" alt="浙江工商大学">
+  <div class="brand-sub">ZHEJIANG GONGSHANG UNIVERSITY</div>
+  <div class="cover-tag">本科毕业论文（设计）开题答辩</div>
+  <div class="hero-circles" aria-hidden="true">
+    <span class="hero-circle">开</span><span class="hero-circle">题</span><span class="hero-circle">答</span><span class="hero-circle">辩</span>
+  </div>
+  <h1 class="cover-title">基于浏览器插件与大模型的<br>商务数据采集与分析系统设计与实现</h1>
+  <div class="cover-subtitle">—— 选题 · 论证 · 规划 ——</div>
+  <div class="info-pill" style="left:93px;width:186px">专业：软件工程</div>
+  <div class="info-pill" style="left:293px;width:186px">班级：软件2301</div>
+  <div class="info-pill" style="left:493px;width:204px">学号：2312190627</div>
+  <div class="info-pill" style="left:711px;width:156px">2026年12月</div>
+  <aside class="notes">
+    <p class="note-time" data-start="0:00" data-end="0:18">0:00–0:18 · 约 18 秒</p>
+    <p class="note-say">各位老师好，我是软件2301班金理炫，学号2312190627，指导老师谢波老师。我的题目是《基于浏览器插件与大模型的商务数据采集与分析系统设计与实现》。下面开始汇报。</p>
+    <ul class="note-cues">
+      <li>站定后开口，语速比平时稍慢，报清姓名、学号、指导老师与题目全称。</li>
+      <li>说到“下面开始汇报”时按 → 翻到目录页。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 02 目录 ==================== -->
+<section class="slide cover toc" data-title="目录" aria-label="第 2 页，共 18 页：目录">
+  <img class="cover-bg" src="assets/bg-cover.webp" alt="">
+  <h2 class="toc-title">目录</h2>
+  <div class="toc-en" aria-hidden="true">CONTENTS</div>
+  <button class="toc-card" type="button" data-goto="3" style="left:100px;top:145px">
+    <span class="toc-no">01</span>
+    <span class="toc-text"><strong>选题背景与意义</strong><em>现实痛点 · 研究趋势 · 选题价值</em></span>
+  </button>
+  <button class="toc-card" type="button" data-goto="5" style="left:510px;top:145px">
+    <span class="toc-no">02</span>
+    <span class="toc-text"><strong>研究现状与述评</strong><em>四大方向 · 三处断点 · 研究切入点</em></span>
+  </button>
+  <button class="toc-card" type="button" data-goto="7" style="left:100px;top:300px">
+    <span class="toc-no">03</span>
+    <span class="toc-text"><strong>研究内容与方案</strong><em>总体架构 · 三项关键设计 · 核心问题</em></span>
+  </button>
+  <button class="toc-card" type="button" data-goto="14" style="left:510px;top:300px">
+    <span class="toc-no">04</span>
+    <span class="toc-text"><strong>研究计划与保障</strong><em>研究方法 · 测试验收 · 进度与成果</em></span>
+  </button>
+  <aside class="notes">
+    <p class="note-time" data-start="0:18" data-end="0:27">0:18–0:27 · 约 9 秒</p>
+    <p class="note-say">汇报分四部分：选题背景与意义、研究现状与述评、研究内容与方案、研究计划与保障。</p>
+    <ul class="note-cues">
+      <li>手势依次指向四个卡片；本页不展开，直接带过。</li>
+      <li>四个卡片可点击，分别跳到第 3、5、7、14 页。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 03 选题背景 ==================== -->
+<section class="slide content" data-title="选题背景：中小卖家的数据困境" aria-label="第 3 页，共 18 页：选题背景">
+  <header class="slide-header"><span class="badge">01</span><h2>选题背景：中小卖家的数据困境</h2><span class="section-label">选题背景与意义</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <div class="s3-banner">首期对象：1688店铺后台商品列表页　｜　目标用户：缺乏技术与数据管道的跨境中小卖家</div>
+    <article class="card s3-card" style="left:50px">
+      <span class="ico"><svg class="icon"><use href="#i-eye"/></svg></span>
+      <h3>看数据难</h3>
+      <p>店铺后台仅支持单页查看，跨页汇总依赖反复人工导出与复制粘贴。</p>
+      <span class="tag">单页查看 / 手工汇总</span>
+    </article>
+    <article class="card s3-card" style="left:345px">
+      <span class="ico"><svg class="icon"><use href="#i-sliders"/></svg></span>
+      <h3>用工具难</h3>
+      <p>商业采集工具需要配置字段、选择器与翻页规则，非技术用户学习成本高。</p>
+      <span class="tag">模板配置门槛高</span>
+    </article>
+    <article class="card s3-card" style="left:640px">
+      <span class="ico"><svg class="icon"><use href="#i-shield"/></svg></span>
+      <h3>落地约束多</h3>
+      <p>平台API授权覆盖有限；采集还涉及平台规则、商业隐私与账号风控约束。</p>
+      <span class="tag">授权 · 合规 · 风控</span>
+    </article>
+    <div class="s3-value">
+      <span class="ico"><svg class="icon"><use href="#i-target"/></svg></span>
+      <p><strong>选题价值：</strong>让卖家在真实登录态下，以低门槛、低成本、合规的方式完成“采集—维护—筛选”，支撑选品与经营决策。</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="0:27" data-end="0:50">0:27–0:50 · 约 23 秒</p>
+    <p class="note-say">首期对象是1688店铺后台商品列表页，目标用户是缺乏技术和数据管道的跨境中小卖家。他们面临看数据难、用工具难、落地约束多三个痛点。因此本课题希望让卖家在真实登录态下，以低门槛、低成本、合规的方式完成采集、维护与筛选。</p>
+    <ul class="note-cues">
+      <li>先点明“首期对象、目标用户”，再配合手势从左到右点三张卡片。</li>
+      <li>落点在底部“选题价值”，重读“真实登录态、低门槛、低成本、合规”。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 04 选题依据 ==================== -->
+<section class="slide content" data-title="选题依据：研究热度变化与大模型机遇" aria-label="第 4 页，共 18 页：选题依据">
+  <header class="slide-header"><span class="badge">01</span><h2>选题依据：研究热度变化与大模型机遇</h2><span class="section-label">选题背景与意义</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <article class="card s4-chart">
+      <h3>CNKI相关文献发文趋势（2016—2026）</h3>
+      <img src="assets/trend.webp" alt="2016—2026 年 CNKI 相关文献发文趋势折线图：2023 年达到峰值，2025 年回落，2026 年回暖">
+      <div class="s4-stats">
+        <div class="s4-stat"><strong>828篇</strong><span>检索文献总量</span></div>
+        <div class="s4-stat"><strong>2023年</strong><span>研究热度峰值</span></div>
+        <div class="s4-stat"><strong>2026年</strong><span>呈现回暖迹象</span></div>
+      </div>
+      <p class="s4-note">注：检索跨度2016—2026年，检索日2026-12-13；综述型文献1篇。热度回落并不意味着工程问题已经解决。</p>
+    </article>
+    <article class="card s4-side" style="top:86px">
+      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-ai"/></svg></span><h3>大模型带来新路径</h3></div>
+      <p>大模型与多模态模型在网页结构理解、信息抽取和自然语言意图识别方面取得进展，为降低采集工具门槛提供了可能。</p>
+    </article>
+    <article class="card s4-side" style="top:278px">
+      <div class="head"><span class="ico s g"><svg class="icon"><use href="#i-scale"/></svg></span><h3>本课题的价值定位</h3></div>
+      <p>不追求抽取精度或吞吐量极限，而是在<strong>能力、成本、合规与易用性</strong>之间取得平衡，服务非技术卖家。</p>
+    </article>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="0:50" data-end="1:18">0:50–1:18 · 约 28 秒</p>
+    <p class="note-say">检索显示，2016到2026年相关文献共828篇，热度在2023年达峰后回落，2026年有所回暖，但热度回落不等于问题解决。同时，大模型与多模态模型为理解网页、抽取信息和识别意图提供了新路径。本课题不追求精度或吞吐量极限，而是在能力、成本、合规与易用性之间取得平衡。</p>
+    <ul class="note-cues">
+      <li>指左侧折线图：828 篇、2023 年峰值、2025 年谷底、2026 年回暖。</li>
+      <li>指右下“价值定位”，重读“能力、成本、合规与易用性”和“服务非技术卖家”。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 05 四条脉络 ==================== -->
+<section class="slide content" data-title="国内外研究现状：四条主要研究脉络" aria-label="第 5 页，共 18 页：国内外研究现状">
+  <header class="slide-header"><span class="badge">02</span><h2>国内外研究现状：四条主要研究脉络</h2><span class="section-label">研究现状与述评</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <article class="card s5-card" style="left:48px;top:86px">
+      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-chart"/></svg></span><h3>① 电商数据挖掘与经营决策</h3></div>
+      <p>王琪[4]：Apriori与剪枝策略挖掘关联数据；曹卿[6]：Bagging等集成方法准确率达86.5%；Peng[8]：“数据—知识—决策”三层架构。</p>
+      <p class="limit">局限：偏向营销策略与决策，通常默认数据已就绪</p>
+    </article>
+    <article class="card s5-card" style="left:491px;top:86px">
+      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-code"/></svg></span><h3>② 网页信息抽取与采集系统</h3></div>
+      <p>张恒[12]：WebGCN算法与异步解耦采集系统；任玉玺[13]：微服务多租户开放平台DCOPCE；陆莹等[14]：知识图谱辅助采集。</p>
+      <p class="limit">局限：多在服务端或API侧，对前端页面机制讨论较少</p>
+    </article>
+    <article class="card s5-card" style="left:48px;top:276px;height:172px">
+      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-cpu"/></svg></span><h3>③ 大模型驱动的信息抽取</h3></div>
+      <p>鲁浩等[1]：提出任务定义、Schema表达、模型适配等七层技术框架，并给出结构合法率、字段级准确性等指标。</p>
+      <p class="limit">局限：仍面临结构错误、证据缺失与幻觉生成风险</p>
+    </article>
+    <article class="card s5-card" style="left:491px;top:276px;height:172px">
+      <div class="head"><span class="ico s g"><svg class="icon"><use href="#i-lock"/></svg></span><h3>④ 数据合规与隐私保护</h3></div>
+      <p>杨丽[2]：将数据安全列为采集、传输、分析之外的四大环节之一；李莹[15]：探讨信息保护与挖掘使用的均衡策略。</p>
+      <p class="limit">局限：多停留在平台治理层，插件侧工程研究不足</p>
+    </article>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="1:18" data-end="1:43">1:18–1:43 · 约 25 秒</p>
+    <p class="note-say">已有研究集中在四个方向：数据挖掘与经营决策通常默认数据已就绪；网页抽取与采集系统多在服务端或API侧，对前端机制讨论较少；大模型抽取仍面临结构错误、证据缺失与幻觉风险；数据合规研究则多停留在平台治理层，插件侧工程实现不足。</p>
+    <ul class="note-cues">
+      <li>按左上→右上→左下→右下顺序，每张卡片只讲“方向 + 局限”，不逐条念作者。</li>
+      <li>橙色“局限”是重点，为下一页的三处断点做铺垫。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 06 三处断点 ==================== -->
+<section class="slide content" data-title="研究现状述评：采集—维护—使用链路的三处断点" aria-label="第 6 页，共 18 页：研究现状述评">
+  <header class="slide-header"><span class="badge">02</span><h2>研究现状述评：采集—维护—使用链路的三处断点</h2><span class="section-label">研究现状与述评</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <div class="s6-chev" style="left:56px"><strong>采集</strong><span>页面内获取数据</span></div>
+    <div class="s6-chev" style="left:350px"><strong>维护</strong><span>模板生命周期管理</span></div>
+    <div class="s6-chev" style="left:644px"><strong>使用与合规</strong><span>低门槛安全使用</span></div>
+    <article class="card s6-card" style="left:48px;--bar:#4DB8E8">
+      <h3>断点一：采集环节</h3>
+      <p>已有研究多位于服务端或平台API侧；依赖训练部署或平台授权，难覆盖无API店铺后台，对Manifest V3插件、翻页等待与断点恢复讨论不足。</p>
+    </article>
+    <article class="card s6-card" style="left:341px;--bar:#3B9FD8">
+      <h3>断点二：维护环节</h3>
+      <p>重“抽得准/生成得对”，轻“改版后如何恢复”。模板失效检测、重新生成、回放验证、人工确认与版本回滚很少被纳入系统设计。</p>
+    </article>
+    <article class="card s6-card" style="left:634px;--bar:#4FAE9C">
+      <h3>断点三：使用与合规</h3>
+      <p>采集系统多面向开发者，中小卖家被夹在中间；口语诉求转条件的轻量方案较少，最小权限与本地处理缺少插件内实现。</p>
+    </article>
+    <div class="s6-cta"><span><strong>本课题切入点：</strong>以 Chrome 插件为收敛载体，采用“低频大模型生成 + 高频确定性代码执行”，打通采集、维护与使用。</span></div>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="1:43" data-end="2:19">1:43–2:19 · 约 36 秒</p>
+    <p class="note-say">沿采集、维护、使用链路看有三处断点：采集难以覆盖无API的店铺后台；维护重生成、轻改版后的恢复，失效检测、回放验证、人工确认与版本回滚很少进入系统设计；使用环节，工具多面向开发者，口语转条件的轻量方案和插件内最小权限、本地处理都较欠缺。本课题以Chrome插件为载体，用“低频大模型生成＋高频确定性代码执行”打通三个环节。</p>
+    <ul class="note-cues">
+      <li>三个断点按顶部箭头“采集 → 维护 → 使用与合规”顺序讲。</li>
+      <li>最后一句放慢、重读：“低频大模型生成 + 高频确定性代码执行”是全文主线，后续三项关键设计都会回到这句话。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 07 目标与边界 ==================== -->
+<section class="slide content" data-title="研究目标、系统组成与合规边界" aria-label="第 7 页，共 18 页：研究目标与边界">
+  <header class="slide-header"><span class="badge">03</span><h2>研究目标、系统组成与合规边界</h2><span class="section-label">研究内容与方案</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <div class="s7-banner"><strong>总体目标：</strong>设计并实现基于浏览器插件与大模型的商务数据采集与分析系统，模板格式预留多平台扩展能力。</div>
+    <article class="card s7-left">
+      <h3>三部分系统组成</h3>
+      <div class="s7-item"><span class="n">1</span><div><h4>用户端插件</h4><p>模板执行、稳定采集、本地筛选与导出</p></div></div>
+      <div class="s7-item"><span class="n">2</span><div><h4>训练端插件</h4><p>截图与HTML样本抓取、瘦身及上报</p></div></div>
+      <div class="s7-item"><span class="n">3</span><div><h4>模板维护服务</h4><p>模板生成、校验、回放与订阅分发</p></div></div>
+    </article>
+    <article class="card s7-col ok" style="left:404px">
+      <header><svg class="icon" style="font-size:20px;stroke-width:2.4"><use href="#i-check"/></svg>明确要做</header>
+      <ul>
+        <li>只采集用户本人已登录店铺的经营数据</li>
+        <li>最小权限声明与本地存储处理</li>
+        <li>限速访问、断点恢复与结果去重</li>
+        <li>模板预留多平台扩展</li>
+      </ul>
+    </article>
+    <article class="card s7-col no">
+      <header><svg class="icon" style="font-size:19px;stroke-width:2.4"><use href="#i-x"/></svg>明确不做</header>
+      <ul>
+        <li>不采集竞品数据</li>
+        <li>不采集买家个人信息</li>
+        <li>不实现验证码破解</li>
+        <li>不使用代理池绕过平台风控</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="2:19" data-end="2:51">2:19–2:51 · 约 32 秒</p>
+    <p class="note-say">目标是设计并实现这套系统，模板预留多平台扩展能力。系统分三部分：用户端插件负责模板执行、稳定采集、本地筛选与导出；训练端插件负责截图与HTML样本抓取、瘦身和上报；模板维护服务负责模板生成、校验、回放与订阅分发。边界上只采本人已登录店铺数据，不采竞品和买家个人信息，不破解验证码，不用代理池。</p>
+    <ul class="note-cues">
+      <li>左侧三个编号快速对应“用户端、训练端、服务端”。</li>
+      <li>主动讲清“明确不做”的四条边界，这是评委关注的合规点。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 08 总体架构 ==================== -->
+<section class="slide content" data-title="总体架构：两端一服务与外部大模型协同" aria-label="第 8 页，共 18 页：总体架构">
+  <header class="slide-header"><span class="badge">03</span><h2>总体架构：两端一服务与外部大模型协同</h2><span class="section-label">研究内容与方案</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <article class="card s8-left">
+      <header>用户端插件（Chrome Manifest V3）</header>
+      <div class="s8-grid">
+        <div class="s8-box"><strong>content script</strong><span>读取页面DOM与字段</span></div>
+        <div class="s8-box"><strong>service worker</strong><span>任务调度与断点恢复</span></div>
+        <div class="s8-box"><strong>chrome.storage / IndexedDB</strong><span>保存模板、配置与结果</span></div>
+        <div class="s8-box"><strong>本地交互界面</strong><span>筛选、导出与对话式分析</span></div>
+      </div>
+    </article>
+    <article class="card s8-top">
+      <div class="head"><span class="ico"><svg class="icon"><use href="#i-wrench"/></svg></span><h3>训练端插件（面向服务商内部）</h3></div>
+      <p>长页面分段截图 · 商品区域HTML抓取与瘦身 · 页面信息封装与HTTP上报</p>
+    </article>
+    <span class="s8-upload">截图+HTML上报</span>
+    <span class="s8-down" aria-hidden="true">↓</span>
+    <article class="card s8-bottom">
+      <header>模板维护服务（Hermes 平台）</header>
+      <ul>
+        <li>Skill 沉淀模板维护流程，cron 触发失效检测</li>
+        <li>联合截图与DOM生成模板，校验、回放后入候选库</li>
+        <li>版本管理、模板订阅分发与人工确认发布</li>
+      </ul>
+    </article>
+    <span class="s8-sub">模板订阅</span>
+    <span class="s8-swap" aria-hidden="true">⇄</span>
+    <div class="s8-banner">
+      <svg class="icon"><use href="#i-ai"/></svg>
+      <span><strong>大模型分工：</strong>服务端多模态模型负责模板生成；客户端用户自选大模型负责意图理解（低频调用）。</span>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="2:51" data-end="3:28">2:51–3:28 · 约 37 秒</p>
+    <p class="note-say">总体架构是“两端一服务”。用户端插件基于Manifest V3，content script读页面，service worker调度任务、支持断点恢复，数据保存在本地。训练端插件上报截图和瘦身HTML；模板维护服务在Hermes平台上定时检测、联合截图与DOM生成模板，校验、回放、人工确认后发布。大模型只做低频生成与意图理解。</p>
+    <ul class="note-cues">
+      <li>左→右：先点一下用户端四个模块的职责，再沿“截图+HTML上报”箭头讲右列，最后回到“模板订阅”。</li>
+      <li>强调底部“大模型分工”：服务端多模态模型生成模板、客户端自选模型理解意图，均为低频调用。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 09 基本内容与指标 ==================== -->
+<section class="slide content" data-title="研究基本内容与量化目标" aria-label="第 9 页，共 18 页：研究内容与指标">
+  <header class="slide-header"><span class="badge">03</span><h2>研究基本内容与量化目标</h2><span class="section-label">研究内容与方案</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <article class="card s9-card" style="left:48px;top:86px">
+      <div class="head"><span class="n">01</span><h3>需求分析与总体设计</h3></div>
+      <p>调研字段分布、分页机制与交互流程；对比八爪鱼、火车头、集搜客；完成架构、DSL、接口与存储设计。</p>
+    </article>
+    <article class="card s9-card" style="left:490px;top:86px">
+      <div class="head"><span class="n">02</span><h3>模板模型与前端采集</h3></div>
+      <p>设计模板DSL并经JSON Schema校验；支持自动翻页、等待、重试、限速、去重、断点续传与CSV/Excel导出。</p>
+    </article>
+    <article class="card s9-card" style="left:48px;top:228px">
+      <div class="head"><span class="n">03</span><h3>多模态生成与闭环维护</h3></div>
+      <p>训练端上报截图与HTML；服务端生成模板、回放测试、人工确认与发布；支持用户自定义与对话修改。</p>
+    </article>
+    <article class="card s9-card" style="left:490px;top:228px">
+      <div class="head"><span class="n">04</span><h3>自然语言筛选与验证</h3></div>
+      <p>受约束Schema将口语转为“字段—运算符—阈值”；完成系统集成、三层次测试与真实环境验收。</p>
+    </article>
+    <p class="s9-label">预期量化指标</p>
+    <div class="s9-stats">
+      <div class="s9-stat"><strong>≥15个</strong><span>核心功能点</span></div>
+      <div class="s9-stat"><strong>≥30个</strong><span>测试用例</span></div>
+      <div class="s9-stat"><strong>≥3轮</strong><span>真实环境验收</span></div>
+      <div class="s9-stat"><strong>≥1000条</strong><span>商品数据规模</span></div>
+      <div class="s9-stat"><strong>≥95%</strong><span>字段完整率</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="3:28" data-end="3:52">3:28–3:52 · 约 24 秒</p>
+    <p class="note-say">研究内容分四块：需求分析与总体设计、模板模型与前端采集、多模态生成与闭环维护、自然语言筛选与验证。量化目标是：核心功能不少于15个，测试用例不少于30个，真实验收不少于3轮，数据规模不少于1000条，字段完整率不低于95%。</p>
+    <ul class="note-cues">
+      <li>四张卡片一笔带过，不展开细节。</li>
+      <li>五个量化指标逐个点出，后面第 15 页验收会再次对应到这些数字。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 10 关键设计一 ==================== -->
+<section class="slide content" data-title="关键设计一：模板DSL与前端确定性采集" aria-label="第 10 页，共 18 页：关键设计一">
+  <header class="slide-header"><span class="badge">03</span><h2>关键设计一：模板DSL与前端确定性采集</h2><span class="section-label">研究内容与方案</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <article class="card s10-left">
+      <header>模板 DSL 核心结构（可校验）</header>
+      <div class="s10-code">
+        <div class="dsl-row"><code>platform</code><span>平台</span></div>
+        <div class="dsl-row"><code>pageType</code><span>页面类型</span></div>
+        <div class="dsl-row"><code>fields[]</code><span>字段列表</span></div>
+        <div class="dsl-row sub"><code>├─ selector</code><span>选择器</span></div>
+        <div class="dsl-row sub"><code>├─ attr</code><span>属性</span></div>
+        <div class="dsl-row sub"><code>├─ clean</code><span>清洗规则</span></div>
+        <div class="dsl-row sub"><code>└─ required</code><span>必填项</span></div>
+        <div class="dsl-row"><code>pagination</code><span>翻页规则</span></div>
+        <div class="dsl-row"><code>wait</code><span>等待条件</span></div>
+        <div class="dsl-row"><code>rateLimit</code><span>限速参数</span></div>
+        <div class="dsl-row"><code>version</code><span>版本号与兼容信息</span></div>
+      </div>
+      <div class="s10-pill">JSON Schema 校验通过后方可执行</div>
+    </article>
+    <article class="card s10-top">
+      <h3>执行链路：大模型不参与高频逐条采集</h3>
+      <div class="s10-flow">
+        <span class="s10-fb">模板加载</span><span class="s10-arrow">›</span>
+        <span class="s10-fb">Schema校验</span><span class="s10-arrow">›</span>
+        <span class="s10-fb">确定性执行</span><span class="s10-arrow">›</span>
+        <span class="s10-fb">去重持久化</span><span class="s10-arrow">›</span>
+        <span class="s10-fb">CSV/Excel导出</span>
+      </div>
+      <p class="s10-caption">翻页情形覆盖：“下一页”按钮 · 页码跳转 · 懒加载 · 列表刷新</p>
+    </article>
+    <article class="card s10-bottom">
+      <h3>长流程稳定性设计</h3>
+      <div class="s10-checks">
+        <div class="chk"><span class="chk-dot"><svg class="icon"><use href="#i-check"/></svg></span>自动分页与异步加载等待</div>
+        <div class="chk"><span class="chk-dot"><svg class="icon"><use href="#i-check"/></svg></span>断点续传与可恢复任务状态</div>
+        <div class="chk"><span class="chk-dot"><svg class="icon"><use href="#i-check"/></svg></span>失败重试与限速访问</div>
+        <div class="chk"><span class="chk-dot"><svg class="icon"><use href="#i-check"/></svg></span>结果去重与进度显示</div>
+        <div class="chk"><span class="chk-dot"><svg class="icon"><use href="#i-check"/></svg></span>本地持久化防数据丢失</div>
+        <div class="chk"><span class="chk-dot"><svg class="icon"><use href="#i-check"/></svg></span>应对service worker回收</div>
+      </div>
+    </article>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="3:52" data-end="4:25">3:52–4:25 · 约 33 秒</p>
+    <p class="note-say">关键设计一是模板DSL与前端确定性采集。DSL描述平台、字段、翻页、等待、限速和版本，先经JSON Schema校验再执行；执行链路是加载、校验、确定性执行、去重持久化、导出，大模型不参与逐条采集。稳定性上支持自动分页与等待、限速重试、断点续传、结果去重、本地持久化，并应对service worker被回收的问题。</p>
+    <ul class="note-cues">
+      <li>指左侧 DSL 结构，只读出顶层字段，不逐项念子字段。</li>
+      <li>指右上执行链路，强调“大模型不参与高频逐条采集”；再点右下六项稳定性设计。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 11 关键设计二 ==================== -->
+<section class="slide content" data-title="关键设计二：多模态模板生成与闭环维护" aria-label="第 11 页，共 18 页：关键设计二">
+  <header class="slide-header"><span class="badge">03</span><h2>关键设计二：多模态模板生成与闭环维护</h2><span class="section-label">研究内容与方案</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="s11-steps" aria-label="模板维护六步流程">
+    <div class="s11-step"><b>1</b><span>定时失效检测</span></div>
+    <div class="s11-step"><b>2</b><span>双通道页面分析</span></div>
+    <div class="s11-step"><b>3</b><span>多模态生成模板</span></div>
+    <div class="s11-step"><b>4</b><span>结构校验与回放</span></div>
+    <div class="s11-step"><b>5</b><span>人工确认</span></div>
+    <div class="s11-step"><b>6</b><span>发布与版本分发</span></div>
+  </div>
+  <div class="layer">
+    <article class="card s11-card" style="left:48px">
+      <span class="ico"><svg class="icon"><use href="#i-image"/></svg></span>
+      <h3>“截图看布局，源码定选择器”</h3>
+      <p>训练端同时提供分段截图与瘦身后的DOM源码，双通道互补降低多模态模型误判。</p>
+    </article>
+    <article class="card s11-card" style="left:341px">
+      <span class="ico"><svg class="icon"><use href="#i-check-sq"/></svg></span>
+      <h3>候选隔离，发布前多重闸门</h3>
+      <p>结构校验 → 选择器有效性检查 → 样本回放测试 → 人工抽查确认，错误挡在发布之前。</p>
+    </article>
+    <article class="card s11-card" style="left:634px">
+      <span class="ico"><svg class="icon"><use href="#i-rotate"/></svg></span>
+      <h3>版本管理与自定义模板</h3>
+      <p>定时任务支持自动检测；异常可版本回滚。用户可提交HTML与截图生成自定义模板并对话修改。</p>
+    </article>
+    <p class="s11-note">补充机制：多页结构可补充中间页、尾页样本；自定义模板生成后可通过对话继续修改并保存在本地。</p>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="4:25" data-end="5:01">4:25–5:01 · 约 36 秒</p>
+    <p class="note-say">关键设计二是多模态模板生成与闭环维护，六步流程：定时失效检测、双通道页面分析、生成模板、校验回放、人工确认、发布分发。核心是“截图看布局，源码定选择器”，训练端同时提供分段截图和瘦身DOM，降低模型误判。候选模板与线上隔离，发布前经过结构校验、选择器检查、样本回放和人工抽查，异常可回滚；用户也能提交HTML与截图生成自定义模板。</p>
+    <ul class="note-cues">
+      <li>沿顶部六步箭头从左到右走一遍，不每步停留。</li>
+      <li>重点讲三个卡片标题：“截图看布局，源码定选择器”“候选隔离，多重闸门”“版本管理与自定义模板”。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 12 关键设计三 ==================== -->
+<section class="slide content" data-title="关键设计三：自然语言筛选与对话式分析" aria-label="第 12 页，共 18 页：关键设计三">
+  <header class="slide-header"><span class="badge">03</span><h2>关键设计三：自然语言筛选与对话式分析</h2><span class="section-label">研究内容与方案</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <article class="card s12-top">
+      <div class="s12-quote">“最近30天卖不动、库存还很多”</div>
+      <span class="s12-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-r"/></svg></span>
+      <div class="s12-cond">
+        <small>受约束条件（示意）：</small>
+        <p>条件A：销量字段 · ≤ · 阈值X　且　条件B：库存字段 · ≥ · 阈值Y</p>
+      </div>
+    </article>
+    <div class="s12-flow" aria-label="自然语言筛选五步流程">
+      <div class="s12-step"><h3>自然语言诉求</h3><p>用户口语/省略表达</p></div>
+      <span class="s12-step-a">›</span>
+      <div class="s12-step"><h3>客户端大模型</h3><p>理解意图、提取字段</p></div>
+      <span class="s12-step-a">›</span>
+      <div class="s12-step"><h3>条件Schema校验</h3><p>约束字段、运算符、值域</p></div>
+      <span class="s12-step-a">›</span>
+      <div class="s12-step"><h3>确定性代码执行</h3><p>结果稳定、可复现</p></div>
+      <span class="s12-step-a">›</span>
+      <div class="s12-step"><h3>筛选与分析</h3><p>结合上下文对话反馈</p></div>
+    </div>
+    <article class="card s12-bottom" style="left:48px">
+      <span class="pill">采集前</span>
+      <p>通过对话调整采集字段与范围</p>
+    </article>
+    <article class="card s12-bottom" style="left:340px">
+      <span class="pill">采集后</span>
+      <p>基于本地结果或导入的历史结果筛选分析</p>
+    </article>
+    <article class="card s12-bottom" style="left:638px;width:274px">
+      <span class="pill">异常兜底</span>
+      <p>歧义时主动澄清；模型不可用时提供手动筛选</p>
+    </article>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="5:01" data-end="5:27">5:01–5:27 · 约 26 秒</p>
+    <p class="note-say">关键设计三是自然语言筛选。用户说“最近30天卖不动、库存还很多”，客户端大模型把它转成受约束条件，如销量不高于阈值X且库存不低于阈值Y，经Schema校验后交给确定性代码执行，结果稳定可复现。歧义时主动澄清，模型不可用时提供手动筛选兜底。</p>
+    <ul class="note-cues">
+      <li>先念左上示例，再沿中间五步链路讲到“筛选与分析”。</li>
+      <li>强调大模型只负责“理解意图”，执行与筛选由确定性代码完成；底部三个场景可快速带过。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 13 问题与应对 ==================== -->
+<section class="slide content" data-title="拟解决的主要问题与应对思路" aria-label="第 13 页，共 18 页：关键问题与应对">
+  <header class="slide-header"><span class="badge">03</span><h2>拟解决的主要问题与应对思路</h2><span class="section-label">研究内容与方案</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <div class="s13-row" style="top:85px">
+      <h3>01 模板表达力与可校验性</h3>
+      <p>平台字段与翻页差异大，选择器失效与版本兼容</p>
+      <strong>模板DSL描述差异 + JSON Schema校验 + 版本兼容机制</strong>
+    </div>
+    <div class="s13-row" style="top:155px">
+      <h3>02 插件端长流程稳定性</h3>
+      <p>service worker回收、异步等待、断网与重复数据</p>
+      <strong>持久化任务状态 + 断点续传 + 限速重试与去重</strong>
+    </div>
+    <div class="s13-row" style="top:225px">
+      <h3>03 模板维护闭环可靠性</h3>
+      <p>模型结构错误或无效选择器，检测存在误报漏报</p>
+      <strong>双通道分析 + 样本回放 + 人工确认 + 版本回滚</strong>
+    </div>
+    <div class="s13-row" style="top:295px">
+      <h3>04 自然语言稳定转换</h3>
+      <p>口语歧义与省略，模型输出格式和值域不稳定</p>
+      <strong>受约束条件Schema + 输出校验 + 歧义澄清 + 手动兜底</strong>
+    </div>
+    <div class="s13-row" style="top:365px">
+      <h3>05 易用性与合规兼顾</h3>
+      <p>安装、配置、Token与异常处理门槛高</p>
+      <strong>简化交互引导 + 最小权限 + 本地处理 + 边界声明</strong>
+    </div>
+    <div class="s13-note">核心原则：大模型承担低频生成与意图理解；高频采集执行与筛选由确定性代码完成。</div>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="5:27" data-end="5:53">5:27–5:53 · 约 26 秒</p>
+    <p class="note-say">对应五个关键问题——模板表达力、长流程稳定性、维护闭环、自然语言转换、易用性与合规，我的思路分别是DSL加Schema、断点续传、双通道加回滚、受约束Schema加兜底、最小权限加本地处理。核心原则是大模型负责低频生成与意图理解，高频执行交给确定性代码。</p>
+    <ul class="note-cues">
+      <li>这是对第 10–12 页的收束，语速可以稍快，逐行点“问题—应对”。</li>
+      <li>结尾重读底部“核心原则”，与第 6 页切入点呼应。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 14 研究方法 ==================== -->
+<section class="slide content" data-title="研究方法与技术路线：分阶段MVP迭代" aria-label="第 14 页，共 18 页：研究方法与技术路线">
+  <header class="slide-header"><span class="badge">04</span><h2>研究方法与技术路线：分阶段MVP迭代</h2><span class="section-label">研究计划与保障</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <p class="s14-sub">原型迭代主线（每轮验证后再进入下一阶段）</p>
+    <div class="s14-steps" aria-label="MVP 五个阶段">
+      <div class="s14-step">采集通道</div>
+      <div class="s14-step">自用导出</div>
+      <div class="s14-step">模板订阅</div>
+      <div class="s14-step">自然语言筛选</div>
+      <div class="s14-step">自动维护</div>
+    </div>
+    <article class="card s14-card" style="left:48px;top:196px">
+      <h3>文献研究法</h3>
+      <p>梳理网页抽取、浏览器扩展、大模型抽取、NL查询与合规脉络，支撑方案设计。</p>
+    </article>
+    <article class="card s14-card" style="left:490px;top:196px">
+      <h3>需求调研与竞品分析</h3>
+      <p>观察1688后台字段与分页流程，对比八爪鱼、火车头、集搜客，明确真实边界。</p>
+    </article>
+    <article class="card s14-card" style="left:48px;top:326px">
+      <h3>模型与规则结合</h3>
+      <p>DSL+Schema表达模板；“截图+源码”双通道生成与回放；意图理解后代码执行。</p>
+    </article>
+    <article class="card s14-card" style="left:490px;top:326px">
+      <h3>实验测试与对比评估</h3>
+      <p>统计完整率、成功率、恢复时间与筛选耗时，与人工导出、API及同类工具对比。</p>
+    </article>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="5:53" data-end="6:11">5:53–6:11 · 约 18 秒</p>
+    <p class="note-say">研究方法采用文献研究、需求调研与竞品分析、模型与规则结合、实验测试与对比评估；技术路线按采集通道、自用导出、模板订阅、自然语言筛选、自动维护五个阶段做MVP迭代。</p>
+    <ul class="note-cues">
+      <li>指顶部五个阶段色块，强调“每轮验证后再进入下一阶段”。</li>
+      <li>不必展开四张方法卡片，评委问到再回看。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 15 测试验收与风险 ==================== -->
+<section class="slide content" data-title="测试验收方案与风险应对" aria-label="第 15 页，共 18 页：测试验收与风险">
+  <header class="slide-header"><span class="badge">04</span><h2>测试验收方案与风险应对</h2><span class="section-label">研究计划与保障</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <article class="card s15-tests">
+      <h3>三层次测试体系（不少于30个用例）</h3>
+      <div class="s15-test"><span class="s15-pill">单元测试</span><span>模板加载、字段清洗、条件校验</span></div>
+      <div class="s15-test"><span class="s15-pill">集成测试</span><span>分页采集、断点续传、导出与模型调用</span></div>
+      <div class="s15-test"><span class="s15-pill">端到端测试</span><span>权限控制、异常恢复与完整操作流程</span></div>
+    </article>
+    <article class="card s15-accept">
+      <h3>真实环境验收与对比评估</h3>
+      <p>在真实1688店铺后台完成 <strong>≥3轮验收</strong>，验证 <strong>≥1000条</strong> 商品规模，字段完整率 <strong>≥95%</strong>。</p>
+      <div class="s15-kpis"><span class="s15-kpi">字段完整率</span><span class="s15-kpi">采集成功率</span><span class="s15-kpi">异常恢复时间</span></div>
+      <p class="s15-compare">对比对象：人工逐页导出、平台API方式、同类采集工具；比较效率、门槛、成本与合规性。</p>
+    </article>
+    <p class="s15-risk-title">重点风险与保障措施</p>
+    <article class="card s15-risk" style="left:48px">
+      <h4>平台改版</h4><p>定时检测 + 候选模板 + 回滚</p>
+    </article>
+    <article class="card s15-risk" style="left:267px">
+      <h4>平台风控</h4><p>限速访问 + 只采自有数据</p>
+    </article>
+    <article class="card s15-risk" style="left:486px">
+      <h4>模型误判</h4><p>结构校验 + 回放 + 手动兜底</p>
+    </article>
+    <article class="card s15-risk" style="left:705px">
+      <h4>进度风险</h4><p>里程碑检查 + 定期导师汇报</p>
+    </article>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="6:11" data-end="6:42">6:11–6:42 · 约 31 秒</p>
+    <p class="note-say">测试分单元、集成、端到端三层，用例不少于30个；在真实1688店铺后台完成不少于3轮验收，重点看字段完整率、采集成功率和异常恢复时间。风险方面，针对平台改版、风控、模型误判和进度风险，分别准备定时检测与回滚、限速与只采自有数据、结构校验与手动兜底、里程碑检查与定期汇报。</p>
+    <ul class="note-cues">
+      <li>左卡讲测试三层，右卡讲验收指标与对比对象。</li>
+      <li>底部四个风险卡片用“风险—措施”一一对应，语速稍快。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 16 进度安排 ==================== -->
+<section class="slide content" data-title="研究进度安排与阶段任务" aria-label="第 16 页，共 18 页：进度安排">
+  <header class="slide-header"><span class="badge">04</span><h2>研究进度安排与阶段任务</h2><span class="section-label">研究计划与保障</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <div class="s16-line" aria-hidden="true"></div>
+    <span class="s16-dot now" style="left:138px"></span>
+    <span class="s16-dot next" style="left:358px"></span>
+    <span class="s16-dot next" style="left:578px"></span>
+    <span class="s16-dot next" style="left:798px"></span>
+    <div class="s16-current">当前节点</div>
+    <article class="card s16-card now" style="left:48px">
+      <h3>调研与开题</h3>
+      <time>2026.10.23—2027.01.02</time>
+      <p>参考文献≥15篇（外文≥5、近三年≥3）；完成任务书、开题报告和需求规格说明书初稿，参加开题答辩并根据意见修改。</p>
+    </article>
+    <article class="card s16-card" style="left:268px">
+      <h3>需求与设计</h3>
+      <time>2027.01.03—03.03</time>
+      <p>完成修改后的任务书、开题报告和论文正文内文献综述；完成架构、DSL、接口与存储设计；关键技术验证与原型开发；配合中期检查。</p>
+    </article>
+    <article class="card s16-card" style="left:488px">
+      <h3>开发与测试</h3>
+      <time>2027.03.04—04.13</time>
+      <p>完成三组件编码集成；设计≥30个测试用例；开展≥3轮真实店铺验收并修复缺陷。</p>
+    </article>
+    <article class="card s16-card" style="left:708px">
+      <h3>论文与答辩</h3>
+      <time>2027.04.14—05.21</time>
+      <p>完成论文初稿、修改、查重、AIGC检测与盲审；准备答辩材料（正文≥10000字）。</p>
+    </article>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="6:42" data-end="7:08">6:42–7:08 · 约 26 秒</p>
+    <p class="note-say">进度上，目前处于调研与开题阶段；1月3日到3月3日完成修改后的开题报告、论文正文内文献综述，以及架构设计和原型开发，配合中期检查；3月4日到4月13日完成编码集成、测试与真实店铺验收；4月14日到5月21日完成论文、查重、检测、盲审和答辩。</p>
+    <ul class="note-cues">
+      <li>按时间轴从左到右，第一张卡片是“当前节点”，可指一下橙色标记。</li>
+      <li>第二阶段按最新任务书表述为“论文正文内文献综述”，不要再说成单独的文献综述文档。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 17 预期成果与保障 ==================== -->
+<section class="slide content" data-title="预期成果、特色创新与质量保障" aria-label="第 17 页，共 18 页：预期成果与保障">
+  <header class="slide-header"><span class="badge">04</span><h2>预期成果、特色创新与质量保障</h2><span class="section-label">研究计划与保障</span></header>
+  <div class="header-rule"></div>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="layer">
+    <article class="card s17-left">
+      <h3>预期交付成果</h3>
+      <div class="s17-item">
+        <svg class="icon"><use href="#i-monitor"/></svg>
+        <div><h4>可运行系统</h4><p>用户端插件、训练端插件<br>与模板维护服务完成部署集成</p></div>
+      </div>
+      <div class="s17-item">
+        <svg class="icon"><use href="#i-file"/></svg>
+        <div><h4>完整过程文档</h4><p>需求规格、系统设计、测试报告、<br>部署与使用文档、用户手册</p></div>
+      </div>
+      <div class="s17-item">
+        <svg class="icon"><use href="#i-cap"/></svg>
+        <div><h4>毕业论文</h4><p>正文不少于10000字，<br>配套系统演示视频</p></div>
+      </div>
+    </article>
+    <article class="card s17-feature" style="top:86px;height:102px">
+      <h3>特色一｜插件载体贴近真实业务</h3>
+      <p>Manifest V3插件携带用户真实登录态在页面内采集，<br>覆盖无API后台，避免重复对接平台API。</p>
+    </article>
+    <article class="card s17-feature" style="top:198px;height:102px">
+      <h3>特色二｜模板全生命周期维护</h3>
+      <p>将失效检测、多模态生成、样本回放、人工确认与版本分发纳入同一闭环，<br>而非一次性生成规则。</p>
+    </article>
+    <article class="card s17-feature" style="top:310px;height:104px">
+      <h3>特色三｜能力与成本合规平衡</h3>
+      <p>低频大模型 + 高频确定性代码；<br>自然语言经受约束Schema落地，结果可复现且本地处理。</p>
+    </article>
+    <div class="s17-tags">
+      <span>最小权限声明</span><span>本地存储与处理</span><span>候选未确认不发布</span><span>Git版本管理</span><span>文档与代码同步</span>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="note-time" data-start="7:08" data-end="7:33">7:08–7:33 · 约 25 秒</p>
+    <p class="note-say">预期交付可运行系统、完整过程文档和不少于10000字的毕业论文。特色有三：插件载体贴近真实业务，携带登录态覆盖无API后台；模板全生命周期维护，把检测、生成、回放、确认和版本分发纳入闭环；低频大模型加高频确定性代码，兼顾能力、成本与合规。</p>
+    <ul class="note-cues">
+      <li>左侧三项交付成果快速带过；右侧三点特色是评委提问高频区，语速放慢。</li>
+      <li>底部质量保障五个标签可只点出“最小权限”“候选未确认不发布”“Git 版本管理”。</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- ==================== 18 结束页 ==================== -->
+<section class="slide cover closing" data-title="结束页：恳请批评指正" aria-label="第 18 页，共 18 页：结束页">
+  <img class="cover-bg" src="assets/bg-cover.webp" alt="">
+  <img class="brand" src="assets/logo.webp" alt="浙江工商大学校徽">
+  <img class="wordmark" src="assets/wordmark.webp" alt="浙江工商大学">
+  <div class="closing-sub">本科毕业论文（设计）开题答辩</div>
+  <div class="hero-circles" aria-hidden="true">
+    <span class="hero-circle">敬</span><span class="hero-circle">请</span><span class="hero-circle">指</span><span class="hero-circle">正</span>
+  </div>
+  <h2 class="closing-title">恳请各位老师批评指正</h2>
+  <div class="closing-topic">基于浏览器插件与大模型的商务数据采集与分析系统设计与实现</div>
+  <div class="closing-pill">软件工程 · 软件2301 · 2312190627</div>
+  <aside class="notes">
+    <p class="note-time" data-start="7:33" data-end="7:40">7:33–7:40 · 约 7 秒</p>
+    <p class="note-say">我的汇报到这里，恳请各位老师批评指正，谢谢！</p>
+    <ul class="note-cues">
+      <li>说完鞠躬或点头致意，停在本页等待提问，不要立即切走。</li>
+      <li>提问时可按 N 收起讲稿面板，按 B 可黑屏。</li>
+    </ul>
+  </aside>
+</section>
+
+</div><!-- /#stage -->
+
+<!-- 讲稿面板 -->
+<aside id="notesPanel" aria-label="当前页讲稿">
+  <div class="panel-head">
+    <span id="notesTitle">第 01 页 · 讲稿</span>
+    <button class="panel-close" id="notesClose" type="button" aria-label="关闭讲稿面板">×</button>
+  </div>
+  <div class="panel-body" id="notesBody"></div>
+  <div class="panel-foot">按 N 打开或收起讲稿 · 完整答辩讲稿见 docs/金理炫-05-开题答辩讲稿.md</div>
+</aside>
+
+<!-- 目录总览 -->
+<div id="overview" class="overlay" hidden role="dialog" aria-modal="true" aria-label="目录总览">
+  <div class="overlay-head">
+    <h2>目录总览</h2>
+    <span>共 18 页 · 点击任意页跳转 · Esc 关闭</span>
+    <button class="overlay-close" id="overviewClose" type="button" aria-label="关闭目录总览">×</button>
+  </div>
+  <div id="overviewGrid" class="overview-grid"></div>
+</div>
+
+<!-- 快捷键帮助 -->
+<div id="helpOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-label="快捷键帮助">
+  <div class="help-card">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <div style="flex:1">
+        <h2>放映快捷键</h2>
+        <p>开题答辩 HTML 演示 · 金理炫 · 2312190627</p>
+      </div>
+      <button class="overlay-close" id="helpClose" type="button" aria-label="关闭帮助">×</button>
+    </div>
+    <div class="help-grid">
+      <div class="help-row"><kbd>→ / 空格</kbd><span>下一页</span></div>
+      <div class="help-row"><kbd>← / Shift+空格</kbd><span>上一页</span></div>
+      <div class="help-row"><kbd>Home / End</kbd><span>首页 / 末页</span></div>
+      <div class="help-row"><kbd>O</kbd><span>目录总览</span></div>
+      <div class="help-row"><kbd>N</kbd><span>打开 / 收起讲稿</span></div>
+      <div class="help-row"><kbd>F</kbd><span>进入 / 退出全屏</span></div>
+      <div class="help-row"><kbd>B</kbd><span>黑屏 / 恢复（提问时用）</span></div>
+      <div class="help-row"><kbd>?</kbd><span>打开 / 关闭本帮助</span></div>
+      <div class="help-row"><kbd>Esc</kbd><span>关闭面板 / 退出黑屏</span></div>
+      <div class="help-row"><kbd>Ctrl+P</kbd><span>打印或导出 PDF</span></div>
+    </div>
+    <p class="help-tip">放映提示：支持触摸屏左右滑动翻页；点击目录页卡片可直接跳转章节。在地址后加 <code>?clean=1</code>（如 <code>...?clean=1#3</code>）可隐藏底部控制条，便于录屏与截图；用 <code>?slide=3</code> 可直接指定起始页。投影时建议按 <kbd>F</kbd> 全屏。</p>
+  </div>
+</div>
+
+<!-- 轻提示 -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 黑屏提示 -->
+<div id="blank">黑屏中 · 按 B 或 Esc 返回</div>
+
+<!-- 放映控制条 -->
+<div id="hud">
+  <div class="hud-title">开题答辩 · 金理炫 · 2312190627</div>
+  <div class="hud-group" role="group" aria-label="翻页">
+    <button class="hud-btn" id="btnPrev" type="button" aria-label="上一页" title="上一页（←）">‹</button>
+    <span class="hud-counter" id="counter">01 / 18</span>
+    <button class="hud-btn" id="btnNext" type="button" aria-label="下一页" title="下一页（→）">›</button>
+  </div>
+  <div class="hud-group hud-tools" role="group" aria-label="工具">
+    <button class="hud-btn" id="btnOverview" type="button" title="目录总览（O）">总览 <kbd>O</kbd></button>
+    <button class="hud-btn" id="btnNotes" type="button" title="讲稿（N）">讲稿 <kbd>N</kbd></button>
+    <button class="hud-btn" id="btnFull" type="button" title="全屏（F）">全屏 <kbd>F</kbd></button>
+    <button class="hud-btn" id="btnHelp" type="button" title="快捷键（?）">? </button>
+  </div>
+</div>
+<div id="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var stage = $('#stage');
+  var slides = $$('.slide', stage);
+  var total = slides.length;
+  var current = 1;
+
+  var notesPanel = $('#notesPanel');
+  var notesBody = $('#notesBody');
+  var notesTitle = $('#notesTitle');
+  var overview = $('#overview');
+  var overviewGrid = $('#overviewGrid');
+  var helpOverlay = $('#helpOverlay');
+  var counter = $('#counter');
+  var bar = $('#progressBar');
+  var btnPrev = $('#btnPrev');
+  var btnNext = $('#btnNext');
+  var toastEl = $('#toast');
+
+  function pad(n){ return String(n).padStart(2, '0'); }
+  function clamp(n){ return Math.min(total, Math.max(1, Number(n) || 1)); }
+  function hashSlide(){
+    var m = (location.hash || '').match(/\d+/);
+    return m ? clamp(parseInt(m[0], 10)) : 1;
+  }
+
+  /* ----- URL 参数：?clean=1 隐藏控制条；?slide=3 指定起始页 ----- */
+  var params = new URLSearchParams(location.search);
+  if (params.get('clean') === '1') document.body.classList.add('clean');
+  var slideParam = params.get('slide');
+  function initialSlide(){
+    if (slideParam && /^\d+$/.test(slideParam)) return clamp(parseInt(slideParam, 10));
+    return hashSlide();
+  }
+
+  /* ----- 舞台自适应缩放 ----- */
+  function fit(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var scale = Math.min(vw / 960, vh / 540);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+
+  /* ----- 空闲时降低控制条存在感 ----- */
+  var idleTimer = null;
+  function wake(){
+    document.body.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function(){ document.body.classList.add('idle'); }, 3200);
+  }
+
+  /* ----- 轻提示 ----- */
+  var toastTimer = null;
+  function toast(msg, ms){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, ms || 2600);
+  }
+
+  /* ----- 切换页面 ----- */
+  function show(n, opts){
+    opts = opts || {};
+    n = clamp(n);
+    current = n;
+    slides.forEach(function(s, i){
+      var on = (i + 1 === n);
+      s.classList.toggle('active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    counter.textContent = pad(n) + ' / ' + pad(total);
+    bar.style.width = (n / total * 100).toFixed(2) + '%';
+    btnPrev.disabled = (n === 1);
+    btnNext.disabled = (n === total);
+
+    var notes = slides[n - 1].querySelector('.notes');
+    notesBody.innerHTML = notes ? notes.innerHTML : '';
+    notesBody.scrollTop = 0;
+    notesTitle.textContent = '第 ' + pad(n) + ' 页 · 讲稿';
+
+    $$('.thumb').forEach(function(t, i){ t.classList.toggle('current', i + 1 === n); });
+    if (opts.hash !== false) {
+      try { history.replaceState(null, '', '#' + n); }
+      catch (e) { location.hash = String(n); }
+    }
+    wake();
+  }
+  function go(delta){ show(current + delta); }
+
+  /* ----- 目录卡片 ----- */
+  $$('[data-goto]').forEach(function(el){
+    el.addEventListener('click', function(){
+      show(parseInt(el.getAttribute('data-goto'), 10));
+      el.blur();
+    });
+  });
+
+  /* ----- 总览缩略图（克隆真实幻灯片） ----- */
+  slides.forEach(function(s, i){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'thumb';
+    var title = s.getAttribute('data-title') || ('第 ' + (i + 1) + ' 页');
+    btn.innerHTML = '<span class="thumb-frame"><span class="thumb-inner"></span></span>' +
+      '<span class="thumb-meta"><span class="thumb-no">' + pad(i + 1) + '</span>' +
+      '<span class="thumb-title">' + title + '</span></span>';
+    var inner = btn.querySelector('.thumb-inner');
+    var clone = s.cloneNode(true);
+    clone.classList.add('active');
+    clone.removeAttribute('aria-hidden');
+    $$('.notes', clone).forEach(function(n){ n.parentNode.removeChild(n); });
+    $$('[id]', clone).forEach(function(el){ el.removeAttribute('id'); });
+    inner.appendChild(clone);
+    inner.setAttribute('aria-hidden', 'true');
+    inner.setAttribute('inert', '');
+    inner.style.pointerEvents = 'none';
+    btn.setAttribute('aria-label', '跳到第 ' + (i + 1) + ' 页：' + title);
+    btn.addEventListener('click', function(){
+      closeOverlay(overview);
+      show(i + 1);
+    });
+    overviewGrid.appendChild(btn);
+  });
+
+  function syncThumbs(){
+    if (overview.hidden) return;
+    requestAnimationFrame(function(){
+      $$('.thumb-frame', overviewGrid).forEach(function(f){
+        f.style.setProperty('--ts', (f.clientWidth / 960).toFixed(4));
+      });
+    });
+  }
+
+  /* ----- 遮罩层 ----- */
+  function openOverlay(el){
+    [overview, helpOverlay].forEach(function(o){ if (o !== el) o.hidden = true; });
+    toastEl.classList.remove('show');
+    el.hidden = false;
+    if (el === overview) {
+      syncThumbs();
+      setTimeout(function(){
+        var cur = $('.thumb.current', overviewGrid);
+        if (cur) cur.scrollIntoView({ block: 'nearest' });
+      }, 50);
+    }
+  }
+  function closeOverlay(el){
+    if (!el) return;
+    el.hidden = true;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+  function toggleOverview(){
+    if (overview.hidden) openOverlay(overview); else closeOverlay(overview);
+    wake();
+  }
+  function toggleHelp(){
+    if (helpOverlay.hidden) openOverlay(helpOverlay); else closeOverlay(helpOverlay);
+    wake();
+  }
+  function toggleNotes(force){
+    var open = (typeof force === 'boolean') ? force : !notesPanel.classList.contains('open');
+    notesPanel.classList.toggle('open', open);
+    btnNotes.setAttribute('aria-pressed', open ? 'true' : 'false');
+    wake();
+  }
+  function toggleBlank(force){
+    var on = (typeof force === 'boolean') ? force : !document.body.classList.contains('blackout');
+    document.body.classList.toggle('blackout', on);
+  }
+
+  /* ----- 全屏 ----- */
+  function toggleFullscreen(){
+    try {
+      if (!document.fullscreenElement) {
+        var p = document.documentElement.requestFullscreen();
+        if (p && p.then) {
+          p.then(function(){ setTimeout(fit, 60); toast('已进入全屏 · 按 F 或 Esc 退出'); })
+           .catch(function(){ toast('浏览器未允许全屏，可按 F11 手动切换'); });
+        }
+      } else {
+        var q = document.exitFullscreen();
+        if (q && q.then) q.then(function(){ setTimeout(fit, 60); });
+      }
+    } catch (err) {
+      toast('浏览器未允许全屏，可按 F11 手动切换');
+    }
+  }
+
+  /* ----- 按钮事件 ----- */
+  btnPrev.addEventListener('click', function(){ go(-1); btnPrev.blur(); });
+  btnNext.addEventListener('click', function(){ go(1); btnNext.blur(); });
+  $('#btnOverview').addEventListener('click', function(){ toggleOverview(); this.blur(); });
+  $('#btnNotes').addEventListener('click', function(){ toggleNotes(); this.blur(); });
+  $('#btnFull').addEventListener('click', function(){ toggleFullscreen(); this.blur(); });
+  $('#btnHelp').addEventListener('click', function(){ toggleHelp(); this.blur(); });
+  $('#notesClose').addEventListener('click', function(){ toggleNotes(false); });
+  $('#overviewClose').addEventListener('click', function(){ closeOverlay(overview); });
+  $('#helpClose').addEventListener('click', function(){ closeOverlay(helpOverlay); });
+
+  /* ----- 键盘控制 ----- */
+  document.addEventListener('keydown', function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    var k = e.key;
+    wake();
+
+    var overlayOpen = (!overview.hidden) || (!helpOverlay.hidden);
+    if (overlayOpen) {
+      if (k === 'Escape') {
+        closeOverlay(overview); closeOverlay(helpOverlay); e.preventDefault();
+      }
+      return;
+    }
+    if (document.body.classList.contains('blackout')) {
+      if (k === 'b' || k === 'B' || k === 'Escape') { toggleBlank(false); e.preventDefault(); }
+      else if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { toggleBlank(false); go(1); e.preventDefault(); }
+      else if (k === 'ArrowLeft' || k === 'PageUp') { toggleBlank(false); go(-1); e.preventDefault(); }
+      return;
+    }
+
+    switch (k) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown':
+        go(1); e.preventDefault(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        go(-1); e.preventDefault(); break;
+      case ' ':
+        go(e.shiftKey ? -1 : 1); e.preventDefault(); break;
+      case 'Home':
+        show(1); e.preventDefault(); break;
+      case 'End':
+        show(total); e.preventDefault(); break;
+      case 'f': case 'F':
+        toggleFullscreen(); e.preventDefault(); break;
+      case 'o': case 'O':
+        toggleOverview(); e.preventDefault(); break;
+      case 'n': case 'N':
+        toggleNotes(); e.preventDefault(); break;
+      case '?': case 'h': case 'H':
+        toggleHelp(); e.preventDefault(); break;
+      case 'b': case 'B':
+        toggleBlank(); e.preventDefault(); break;
+      case 'Escape':
+        if (notesPanel.classList.contains('open')) toggleNotes(false);
+        e.preventDefault(); break;
+    }
+  });
+
+  /* ----- 触摸滑动翻页 ----- */
+  var touchX = null, touchY = null;
+  stage.addEventListener('touchstart', function(e){
+    if (e.touches.length === 1) {
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+  stage.addEventListener('touchend', function(e){
+    if (touchX === null) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchX, dy = t.clientY - touchY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) go(1); else go(-1);
+    }
+    touchX = null; touchY = null;
+  }, { passive: true });
+
+  /* ----- 地址栏 hash 同步 ----- */
+  window.addEventListener('hashchange', function(){
+    var n = hashSlide();
+    if (n !== current) show(n, { hash: false });
+  });
+
+  /* ----- 窗口事件 ----- */
+  window.addEventListener('resize', function(){ fit(); syncThumbs(); });
+  document.addEventListener('fullscreenchange', function(){ setTimeout(fit, 60); });
+  document.addEventListener('mousemove', wake, { passive: true });
+  document.addEventListener('pointerdown', wake, { passive: true });
+  document.addEventListener('touchstart', wake, { passive: true });
+
+  /* ----- 初始化 ----- */
+  fit();
+  show(initialSlide(), { hash: false });
+  setTimeout(function(){ toast('← → 翻页 · O 总览 · N 讲稿 · F 全屏 · ? 帮助', 4200); }, 500);
+})();
+</script>
 </body>
 </html>
