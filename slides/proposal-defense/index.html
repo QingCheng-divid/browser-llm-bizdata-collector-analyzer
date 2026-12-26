@@ -192,12 +192,16 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   text-align:center;color:#4A8CA8;font:400 14px/1.4 var(--sans);letter-spacing:1.5px;
 }
 .info-pill{
-  position:absolute;top:446px;height:44px;z-index:3;
+  position:absolute;top:430px;height:44px;z-index:3;
   display:grid;place-items:center;
   background:rgba(255,255,255,.8);border:1px solid #D3E9F6;border-radius:8px;
   color:var(--ink);font:700 14px/1 var(--sans);letter-spacing:.3px;
   box-shadow:0 4px 10px rgba(31,78,104,.06);
   backdrop-filter:blur(2px);
+}
+.cover-time{
+  position:absolute;left:0;top:486px;width:100%;z-index:3;
+  text-align:center;color:#3F7F9E;font:700 13px/1.4 var(--sans);letter-spacing:.8px;
 }
 
 /* 目录页 */
@@ -335,11 +339,14 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   display:flex;align-items:center;padding:0 18px;
   background:linear-gradient(90deg,#E9F6FD,#F3FAFE);
   border:1.5px solid #C4E4F5;border-radius:8px;
-  color:var(--ink);font:400 14.5px/1.4 var(--serif);
+  color:var(--ink);font:400 14px/1.38 var(--serif);
 }
-.s7-banner strong{font-weight:700;margin-right:4px}
+.s7-banner strong{font-weight:700;margin-right:4px;flex:none;white-space:nowrap}
 .s7-left{left:48px;top:150px;width:334px;height:310px;padding:16px 20px}
 .s7-left h3{margin:4px 0 8px;font:700 20px/1.4 var(--serif);color:var(--ink)}
+.s7-left.two{display:flex;flex-direction:column;justify-content:center}
+.s7-left.two h3{margin:0 0 4px}
+.s7-left.two .s7-item{margin-top:24px}
 .s7-item{display:flex;align-items:flex-start;gap:12px;margin-top:12px}
 .s7-item .n{
   width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
@@ -367,7 +374,7 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
 .s7-col li:last-child{margin-bottom:0}
 
 /* ============ 第 8 页：总体架构 ============ */
-.s8-left{left:48px;top:96px;width:408px;height:322px;overflow:hidden;padding:0}
+.s8-left{left:48px;top:86px;width:408px;height:328px;overflow:hidden;padding:0}
 .s8-left header{
   height:40px;display:flex;align-items:center;padding:0 18px;
   background:linear-gradient(135deg,#58C4EC,#329FD8);
@@ -378,39 +385,34 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center;
 }
 .s8-box{
-  height:88px;border-radius:12px;background:#EAF6FD;
+  height:102px;border-radius:12px;background:#EAF6FD;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:0 8px;
+  text-align:center;padding:0 10px;
 }
-.s8-box strong{font:700 13.5px/1.35 var(--sans);color:var(--ink);letter-spacing:.1px}
-.s8-box span{margin-top:4px;font:400 12px/1.4 var(--sans);color:var(--muted)}
-.s8-top{left:548px;top:86px;width:364px;height:118px;padding:12px 18px}
-.s8-top .head{display:flex;align-items:center;gap:10px}
-.s8-top .ico{width:34px;height:34px;font-size:19px;background:none;box-shadow:none}
-.s8-top h3{margin:0;font:700 17px/1.3 var(--serif);color:var(--ink)}
-.s8-top p{margin:3px 0 0;font:400 13px/1.7 var(--serif);color:var(--text)}
-.s8-down{
-  position:absolute;left:718px;top:202px;width:24px;height:42px;z-index:4;
-  color:#36A9E1;display:grid;place-items:center;font-size:26px;
-}
-.s8-upload{
-  position:absolute;left:560px;top:214px;font:400 10px/1.2 var(--sans);color:var(--muted);letter-spacing:.2px;
-}
-.s8-bottom{left:548px;top:250px;width:364px;height:168px;overflow:hidden;padding:0}
-.s8-bottom header{
-  height:38px;display:flex;align-items:center;padding:0 18px;background:#E1F2FB;
+.s8-box strong{font:700 14px/1.35 var(--sans);color:var(--ink);letter-spacing:.2px}
+.s8-box span{margin-top:5px;font:400 12px/1.45 var(--sans);color:var(--muted)}
+.s8-right{left:548px;top:86px;width:364px;height:328px;overflow:hidden;padding:0}
+.s8-right header{
+  height:40px;display:flex;align-items:center;padding:0 18px;background:#E1F2FB;
   color:var(--ink);font:700 17px/1 var(--serif);letter-spacing:.2px;
 }
-.s8-bottom ul{list-style:none;margin:0;padding:9px 18px 8px}
-.s8-bottom li{position:relative;padding-left:12px;margin:0 0 3px;font:400 13px/1.7 var(--serif);color:var(--text)}
-.s8-bottom li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--ink)}
-.s8-bottom li:last-child{margin-bottom:0}
+.s8-rows{padding:12px 16px 10px;display:flex;flex-direction:column;gap:9px}
+.s8-row{
+  display:flex;align-items:center;gap:10px;min-height:54px;padding:7px 10px;
+  border-radius:10px;background:#F2FAFE;border:1px solid #D6EDF9;
+}
+.s8-tag{
+  flex:none;width:78px;height:30px;border-radius:7px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#58C4EC,#329FD8);color:#fff;
+  font:700 12px/1 var(--sans);letter-spacing:.2px;
+}
+.s8-row p{margin:0;font:400 12px/1.5 var(--serif);color:var(--text)}
 .s8-sub{
-  position:absolute;left:462px;top:280px;width:80px;z-index:4;
+  position:absolute;left:462px;top:232px;width:80px;z-index:4;
   font:700 11px/1.2 var(--sans);color:#36A9E1;letter-spacing:.2px;
 }
 .s8-swap{
-  position:absolute;left:470px;top:296px;width:64px;height:26px;z-index:4;
+  position:absolute;left:470px;top:246px;width:64px;height:26px;z-index:4;
   display:flex;align-items:center;justify-content:center;color:#36A9E1;font-size:26px;
 }
 .s8-banner{
@@ -423,14 +425,14 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
 .s8-banner strong{font-weight:700}
 
 /* ============ 第 9 页：基本内容与指标 ============ */
-.s9-card{width:422px;height:128px;padding:13px 18px}
-.s9-card .head{display:flex;align-items:center;gap:10px}
+.s9-card{width:278px;height:126px;padding:11px 14px}
+.s9-card .head{display:flex;align-items:center;gap:8px}
 .s9-card .n{
-  width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:linear-gradient(150deg,#5CC8EF,#2A9ED9);color:#fff;font:700 12px/1 var(--sans);
+  width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,#5CC8EF,#2A9ED9);color:#fff;font:700 11.5px/1 var(--sans);
 }
-.s9-card h3{margin:0;font:700 17px/1.3 var(--serif);color:var(--ink);letter-spacing:.2px}
-.s9-card p{margin:6px 0 0;font:400 13px/1.65 var(--serif);color:var(--text)}
+.s9-card h3{margin:0;font:700 15.5px/1.3 var(--serif);color:var(--ink);letter-spacing:.1px}
+.s9-card p{margin:5px 0 0;font:400 12px/1.62 var(--serif);color:var(--text)}
 .s9-label{position:absolute;left:48px;top:368px;margin:0;font:700 16px/1.3 var(--serif);color:var(--ink)}
 .s9-stats{position:absolute;left:48px;top:394px;width:864px;height:64px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .s9-stat{
@@ -528,15 +530,15 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
 
 /* ============ 第 13 页：问题与应对 ============ */
 .s13-row{
-  position:absolute;left:48px;width:864px;height:62px;
-  display:grid;grid-template-columns:214px 270px 1fr;align-items:center;gap:0 12px;
+  position:absolute;left:48px;width:864px;height:98px;
+  display:grid;grid-template-columns:224px 310px 1fr;align-items:center;gap:0 14px;
   padding:0 18px;border-radius:10px;
   background:rgba(255,255,255,.82);border:1px solid rgba(31,78,104,.14);
   box-shadow:0 4px 12px rgba(31,78,104,.05);
 }
-.s13-row h3{margin:0;font:700 14px/1.4 var(--serif);color:var(--ink);letter-spacing:.1px}
-.s13-row p{margin:0;font:400 12px/1.55 var(--serif);color:var(--text)}
-.s13-row strong{font:700 12px/1.55 var(--sans);color:var(--cyan-deep);letter-spacing:0}
+.s13-row h3{margin:0;font:700 14.5px/1.45 var(--serif);color:var(--ink);letter-spacing:.1px}
+.s13-row p{margin:0;font:400 12.5px/1.68 var(--serif);color:var(--text)}
+.s13-row strong{font:700 12.5px/1.68 var(--sans);color:var(--cyan-deep);letter-spacing:0}
 .s13-note{
   position:absolute;left:48px;top:436px;width:864px;height:38px;
   display:grid;place-items:center;border-radius:8px;
@@ -544,22 +546,26 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   color:var(--ink);font:700 13px/1.3 var(--serif);letter-spacing:.2px;
 }
 
-/* ============ 第 14 页：研究方法 ============ */
-.s14-sub{margin:0;position:absolute;left:48px;top:82px;font:700 16px/1.4 var(--serif);color:var(--ink)}
-.s14-steps{position:absolute;left:48px;top:118px;width:864px;height:48px;display:flex;gap:10px;z-index:3}
+/* ============ 第 14 页：技术路线 ============ */
+.s14-route{margin:0;position:absolute;left:48px;top:82px;width:864px;font:400 13px/1.5 var(--serif);color:var(--ink);letter-spacing:.1px}
+.s14-route strong{font-weight:700}
+.s14-steps{position:absolute;left:48px;top:114px;width:864px;height:64px;display:flex;gap:6px;z-index:3}
 .s14-step{
-  flex:1;height:48px;display:grid;place-items:center;color:#fff;
+  flex:1;height:64px;padding:0 10px 0 16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
   background:linear-gradient(135deg,#57C4ED,#36A8DE);
-  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);
-  font:700 15px/1 var(--sans);letter-spacing:.2px;
+  clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%,13px 50%);
 }
-.s14-card{width:422px;height:118px;padding:14px 20px 14px 36px}
+.s14-step:first-child{padding-left:8px;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%)}
+.s14-step b{font:700 14px/1.15 var(--sans);letter-spacing:.2px;white-space:nowrap}
+.s14-step span{margin-top:4px;font:400 10.5px/1.2 var(--sans);color:#F2FBFF;letter-spacing:.1px;white-space:nowrap}
+.s14-card{width:422px;height:112px;padding:11px 18px 11px 34px}
 .s14-card::before{
-  content:"";position:absolute;left:18px;top:18px;bottom:18px;width:4px;border-radius:2px;
+  content:"";position:absolute;left:18px;top:16px;bottom:16px;width:4px;border-radius:2px;
   background:linear-gradient(#5CC6EE,#2F9FD8);
 }
-.s14-card h3{margin:0;font:700 17px/1.4 var(--serif);color:var(--ink);letter-spacing:.2px}
-.s14-card p{margin:7px 0 0;font:400 13px/1.75 var(--serif);color:var(--text)}
+.s14-card h3{margin:0;font:700 16.5px/1.4 var(--serif);color:var(--ink);letter-spacing:.2px}
+.s14-card p{margin:5px 0 0;font:400 12px/1.62 var(--serif);color:var(--text)}
 
 /* ============ 第 15 页：测试验收 ============ */
 .s15-tests{left:48px;top:86px;width:410px;height:246px;padding:15px 20px}
@@ -586,21 +592,27 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
 .s15-risk p{margin:0;font:400 11px/1.45 var(--sans);color:var(--text)}
 
 /* ============ 第 16 页：进度安排 ============ */
-.s16-line{position:absolute;left:70px;top:150px;width:820px;height:3px;border-radius:2px;background:linear-gradient(90deg,#86D1F1,#4CB6E4);z-index:2}
-.s16-dot{position:absolute;top:140px;width:23px;height:23px;border-radius:50%;z-index:3;box-shadow:0 0 0 4px rgba(255,255,255,.72),0 4px 10px rgba(54,169,225,.3)}
-.s16-dot.now{background:#E9A24B;box-shadow:0 0 0 4px rgba(255,255,255,.72),0 4px 10px rgba(233,162,75,.35)}
-.s16-dot.next{background:#4FB9E8}
-.s16-current{
-  position:absolute;left:104px;top:181px;width:92px;height:26px;z-index:4;
-  display:grid;place-items:center;border-radius:8px;
-  background:#F9E3C8;color:var(--amber);font:700 13px/1 var(--sans);letter-spacing:.2px;
-  box-shadow:0 3px 8px rgba(180,120,40,.12);
+.s16-card{width:278px;height:192px;border-radius:14px;padding:14px 16px 12px;overflow:hidden}
+.s16-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  border-radius:14px 14px 0 0;background:linear-gradient(90deg,#5CC6EE,#2F9FD8);
 }
-.s16-card{top:190px;width:204px;height:256px;border-radius:16px;padding:32px 16px 14px}
-.s16-card.now{top:190px;background:rgba(255,248,238,.96);border-color:#EFD2AB;box-shadow:0 8px 22px rgba(180,120,40,.1)}
-.s16-card h3{margin:0;text-align:center;font:700 18px/1.35 var(--serif);color:var(--ink);letter-spacing:.2px}
-.s16-card time{display:block;margin-top:9px;text-align:center;font:700 12px/1.3 var(--sans);color:#36A9E1;letter-spacing:.1px}
-.s16-card p{margin:16px 0 0;font:400 13px/1.82 var(--serif);color:var(--text)}
+.s16-card.now{background:rgba(255,248,238,.96);border-color:#EFD2AB;box-shadow:0 8px 22px rgba(180,120,40,.1)}
+.s16-card.now::before{background:linear-gradient(90deg,#F0B45B,#DE963A)}
+.s16-no{
+  position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;background:linear-gradient(150deg,#5CC8EF,#2A9ED9);
+  color:#fff;font:700 12px/1 var(--sans);
+}
+.s16-card.now .s16-no{background:linear-gradient(150deg,#F0B45B,#DE963A)}
+.s16-card h3{margin:0 0 0 38px;font:700 17px/28px var(--serif);color:var(--ink);letter-spacing:.2px;white-space:nowrap}
+.s16-card time{display:block;margin-top:8px;font:700 12px/1.3 var(--sans);color:#36A9E1;letter-spacing:.1px}
+.s16-card p{margin:9px 0 0;font:400 12.5px/1.7 var(--serif);color:var(--text)}
+.s16-flag{
+  position:absolute;right:14px;top:16px;height:24px;padding:0 10px;border-radius:6px;
+  display:grid;place-items:center;background:#F9E3C8;color:var(--amber);
+  font:700 11px/1 var(--sans);letter-spacing:.2px;
+}
 
 /* ============ 第 17 页：成果与保障 ============ */
 .s17-left{left:48px;top:86px;width:300px;height:328px;padding:16px 20px}
@@ -784,10 +796,12 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   </div>
   <h1 class="cover-title">基于浏览器插件与大模型的<br>商务数据采集与分析系统设计与实现</h1>
   <div class="cover-subtitle">—— 选题 · 论证 · 规划 ——</div>
-  <div class="info-pill" style="left:93px;width:186px">专业：软件工程</div>
-  <div class="info-pill" style="left:293px;width:186px">班级：软件2301</div>
-  <div class="info-pill" style="left:493px;width:204px">学号：2312190627</div>
-  <div class="info-pill" style="left:711px;width:156px">2026年12月</div>
+  <div class="info-pill" style="left:64px;width:160px">专业：软件工程</div>
+  <div class="info-pill" style="left:236px;width:165px">班级：软件2301</div>
+  <div class="info-pill" style="left:413px;width:140px">学生：金理炫</div>
+  <div class="info-pill" style="left:565px;width:190px">学号：2312190627</div>
+  <div class="info-pill" style="left:767px;width:130px">导师：谢波</div>
+  <div class="cover-time">汇报时间：2026年12月</div>
   <aside class="notes">
     <p class="note-time" data-start="0:00" data-end="0:18">0:00–0:18 · 约 18 秒</p>
     <p class="note-say">各位老师好，我是软件2301班金理炫，学号2312190627，指导老师谢波老师。我的题目是《基于浏览器插件与大模型的商务数据采集与分析系统设计与实现》。下面开始汇报。</p>
@@ -805,19 +819,19 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   <div class="toc-en" aria-hidden="true">CONTENTS</div>
   <button class="toc-card" type="button" data-goto="3" style="left:100px;top:145px">
     <span class="toc-no">01</span>
-    <span class="toc-text"><strong>选题背景与意义</strong><em>现实痛点 · 研究趋势 · 选题价值</em></span>
+    <span class="toc-text"><strong>选题背景与意义</strong><em>现实痛点 · 研究空间 · 理论实践价值</em></span>
   </button>
   <button class="toc-card" type="button" data-goto="5" style="left:510px;top:145px">
     <span class="toc-no">02</span>
-    <span class="toc-text"><strong>研究现状与述评</strong><em>四大方向 · 三处断点 · 研究切入点</em></span>
+    <span class="toc-text"><strong>研究现状与述评</strong><em>国内外动态 · 三处断点 · 发展趋势</em></span>
   </button>
   <button class="toc-card" type="button" data-goto="7" style="left:100px;top:300px">
     <span class="toc-no">03</span>
-    <span class="toc-text"><strong>研究内容与方案</strong><em>总体架构 · 三项关键设计 · 核心问题</em></span>
+    <span class="toc-text"><strong>研究内容与方案</strong><em>一端一服务 · 关键设计 · 创新点</em></span>
   </button>
   <button class="toc-card" type="button" data-goto="14" style="left:510px;top:300px">
     <span class="toc-no">04</span>
-    <span class="toc-text"><strong>研究计划与保障</strong><em>研究方法 · 测试验收 · 进度与成果</em></span>
+    <span class="toc-text"><strong>研究计划与保障</strong><em>技术路线 · 测试验收 · 进度与成果</em></span>
   </button>
   <aside class="notes">
     <p class="note-time" data-start="0:18" data-end="0:27">0:18–0:27 · 约 9 秒</p>
@@ -869,37 +883,37 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   </aside>
 </section>
 
-<!-- ==================== 04 选题依据 ==================== -->
-<section class="slide content" data-title="选题依据：研究热度变化与大模型机遇" aria-label="第 4 页，共 18 页：选题依据">
-  <header class="slide-header"><span class="badge">01</span><h2>选题依据：研究热度变化与大模型机遇</h2><span class="section-label">选题背景与意义</span></header>
+<!-- ==================== 04 研究意义 ==================== -->
+<section class="slide content" data-title="研究意义：理论探索与实践价值" aria-label="第 4 页，共 18 页：研究意义">
+  <header class="slide-header"><span class="badge">01</span><h2>研究意义：理论探索与实践价值</h2><span class="section-label">选题背景与意义</span></header>
   <div class="header-rule"></div>
   <div class="skyline" aria-hidden="true"></div>
   <div class="layer">
     <article class="card s4-chart">
       <h3>CNKI相关文献发文趋势（2016—2026）</h3>
-      <img src="../../assets/trend.png" alt="2016—2026 年 CNKI 相关文献发文趋势折线图：2023 年达到峰值，2025 年回落，2026 年回暖">
+      <img src="../../assets/trend.png" alt="2016—2026 年 CNKI 相关文献发文趋势折线图：2023 年达到峰值，2025 年回落，2026 年触底反弹">
       <div class="s4-stats">
         <div class="s4-stat"><strong>828篇</strong><span>检索文献总量</span></div>
         <div class="s4-stat"><strong>2023年</strong><span>研究热度峰值</span></div>
-        <div class="s4-stat"><strong>2026年</strong><span>呈现回暖迹象</span></div>
+        <div class="s4-stat"><strong>2026年</strong><span>触底反弹</span></div>
       </div>
-      <p class="s4-note">注：检索跨度2016—2026年，检索日2026-12-13；综述型文献1篇。热度回落并不意味着工程问题已经解决。</p>
+      <p class="s4-note">检索日：2026-12-13；综述型文献1篇。热度回落并不意味着工程问题已经解决，插件化、低门槛采集仍具研究空间。</p>
     </article>
     <article class="card s4-side" style="top:86px">
-      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-ai"/></svg></span><h3>大模型带来新路径</h3></div>
-      <p>大模型与多模态模型在网页结构理解、信息抽取和自然语言意图识别方面取得进展，为降低采集工具门槛提供了可能。</p>
+      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-ai"/></svg></span><h3>理论意义</h3></div>
+      <p>探索“浏览器插件＋大模型”协同范式；比较页面内采集与服务端爬虫、平台API的差异；研究模板生命周期管理与自然语言受控转换。</p>
     </article>
     <article class="card s4-side" style="top:278px">
-      <div class="head"><span class="ico s g"><svg class="icon"><use href="#i-scale"/></svg></span><h3>本课题的价值定位</h3></div>
-      <p>不追求抽取精度或吞吐量极限，而是在<strong>能力、成本、合规与易用性</strong>之间取得平衡，服务非技术卖家。</p>
+      <div class="head"><span class="ico s g"><svg class="icon"><use href="#i-scale"/></svg></span><h3>实践意义</h3></div>
+      <p>面向1688中小卖家，以默认/自定义模板替代人工逐页复制；支持自然语言筛选与对话式分析，降低数据使用门槛。</p>
     </article>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="0:50" data-end="1:18">0:50–1:18 · 约 28 秒</p>
-    <p class="note-say">检索显示，2016到2026年相关文献共828篇，热度在2023年达峰后回落，2026年有所回暖，但热度回落不等于问题解决。同时，大模型与多模态模型为理解网页、抽取信息和识别意图提供了新路径。本课题不追求精度或吞吐量极限，而是在能力、成本、合规与易用性之间取得平衡。</p>
+    <p class="note-time" data-start="0:50" data-end="1:20">0:50–1:20 · 约 30 秒</p>
+    <p class="note-say">先看研究意义。理论上，本课题探索“浏览器插件＋大模型”的协同范式：把采集放到用户真实登录态的页面内，比较它与服务端爬虫、平台API的差异；同时研究模板生命周期管理和自然语言的受控转换。实践上，面向1688中小卖家，用默认和自定义模板替代人工逐页复制，并支持自然语言筛选与对话式分析，降低数据使用门槛。</p>
     <ul class="note-cues">
-      <li>指左侧折线图：828 篇、2023 年峰值、2025 年谷底、2026 年回暖。</li>
-      <li>指右下“价值定位”，重读“能力、成本、合规与易用性”和“服务非技术卖家”。</li>
+      <li>先指左侧折线图：828 篇、2023 年峰值、2026 年触底反弹；再读注释最后一句“插件化、低门槛采集仍具研究空间”。</li>
+      <li>右侧两张卡按“理论意义—实践意义”顺序讲，重读“模板生命周期管理”“自然语言受控转换”“降低数据使用门槛”。</li>
     </ul>
   </aside>
 </section>
@@ -911,31 +925,31 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   <div class="skyline" aria-hidden="true"></div>
   <div class="layer">
     <article class="card s5-card" style="left:48px;top:86px">
-      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-chart"/></svg></span><h3>① 电商数据挖掘与经营决策</h3></div>
-      <p>王琪[4]：Apriori与剪枝策略挖掘关联数据；曹卿[6]：Bagging等集成方法准确率达86.5%；Peng[8]：“数据—知识—决策”三层架构。</p>
-      <p class="limit">局限：偏向营销策略与决策，通常默认数据已就绪</p>
+      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-chart"/></svg></span><h3>① 电商数据挖掘与智能决策</h3></div>
+      <p>张彬[8]关注用户画像、精准推荐与趋势预测；曹卿[9]验证集成学习有效性；Joe、Hao、Ren、Wang、Zhang[11-15]围绕消费者行为与智能决策展开。</p>
+      <p class="limit">局限：多以数据已获取为前提，较少回答非技术用户如何采集</p>
     </article>
     <article class="card s5-card" style="left:491px;top:86px">
-      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-code"/></svg></span><h3>② 网页信息抽取与采集系统</h3></div>
-      <p>张恒[12]：WebGCN算法与异步解耦采集系统；任玉玺[13]：微服务多租户开放平台DCOPCE；陆莹等[14]：知识图谱辅助采集。</p>
-      <p class="limit">局限：多在服务端或API侧，对前端页面机制讨论较少</p>
+      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-code"/></svg></span><h3>② 网页抽取与采集系统</h3></div>
+      <p>张恒[4]提出WebGCN并设计采集系统；任玉玺[5]设计DCOPCE平台；陆莹等[6]引入知识图谱；王琪[7]研究爬虫关联数据挖掘。</p>
+      <p class="limit">局限：多在服务端或平台API侧，对插件端前端机制讨论较少</p>
     </article>
     <article class="card s5-card" style="left:48px;top:276px;height:172px">
-      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-cpu"/></svg></span><h3>③ 大模型驱动的信息抽取</h3></div>
-      <p>鲁浩等[1]：提出任务定义、Schema表达、模型适配等七层技术框架，并给出结构合法率、字段级准确性等指标。</p>
-      <p class="limit">局限：仍面临结构错误、证据缺失与幻觉生成风险</p>
+      <div class="head"><span class="ico s"><svg class="icon"><use href="#i-cpu"/></svg></span><h3>③ 大模型生成式信息抽取</h3></div>
+      <p>鲁浩等[3]构建任务定义、Schema表达、模型适配、生成约束、证据检索、结果验证和部署协同七层框架。</p>
+      <p class="limit">局限：仍面临结构错误、证据缺失、幻觉生成与部署成本风险</p>
     </article>
     <article class="card s5-card" style="left:491px;top:276px;height:172px">
       <div class="head"><span class="ico s g"><svg class="icon"><use href="#i-lock"/></svg></span><h3>④ 数据合规与隐私保护</h3></div>
-      <p>杨丽[2]：将数据安全列为采集、传输、分析之外的四大环节之一；李莹[15]：探讨信息保护与挖掘使用的均衡策略。</p>
-      <p class="limit">局限：多停留在平台治理层，插件侧工程研究不足</p>
+      <p>李莹[10]讨论信息保护与挖掘使用的均衡策略；杨丽[1]将数据安全与采集、传输、分析并列为关键环节。</p>
+      <p class="limit">局限：多停留在平台治理层，插件内最小权限与本地处理不足</p>
     </article>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="1:18" data-end="1:43">1:18–1:43 · 约 25 秒</p>
-    <p class="note-say">已有研究集中在四个方向：数据挖掘与经营决策通常默认数据已就绪；网页抽取与采集系统多在服务端或API侧，对前端机制讨论较少；大模型抽取仍面临结构错误、证据缺失与幻觉风险；数据合规研究则多停留在平台治理层，插件侧工程实现不足。</p>
+    <p class="note-time" data-start="1:20" data-end="1:48">1:20–1:48 · 约 28 秒</p>
+    <p class="note-say">已有研究集中在四个方向：一是电商数据挖掘与智能决策，多默认数据已经就绪，较少回答非技术用户如何采集；二是网页抽取与采集系统，多在服务端或平台API侧，对插件端前端机制讨论较少；三是大模型生成式信息抽取，仍面临结构错误、证据缺失、幻觉生成与部署成本；四是数据合规与隐私保护，多停留在平台治理层，插件内最小权限与本地处理不足。</p>
     <ul class="note-cues">
-      <li>按左上→右上→左下→右下顺序，每张卡片只讲“方向 + 局限”，不逐条念作者。</li>
+      <li>按左上→右上→左下→右下顺序，每张卡片只讲“方向 + 局限”，不逐条念作者与文献编号。</li>
       <li>橙色“局限”是重点，为下一页的三处断点做铺垫。</li>
     </ul>
   </aside>
@@ -949,50 +963,49 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   <div class="layer">
     <div class="s6-chev" style="left:56px"><strong>采集</strong><span>页面内获取数据</span></div>
     <div class="s6-chev" style="left:350px"><strong>维护</strong><span>模板生命周期管理</span></div>
-    <div class="s6-chev" style="left:644px"><strong>使用与合规</strong><span>低门槛安全使用</span></div>
+    <div class="s6-chev" style="left:644px"><strong>使用</strong><span>低门槛安全使用</span></div>
     <article class="card s6-card" style="left:48px;--bar:#4DB8E8">
       <h3>断点一：采集环节</h3>
-      <p>已有研究多位于服务端或平台API侧；依赖训练部署或平台授权，难覆盖无API店铺后台，对Manifest V3插件、翻页等待与断点恢复讨论不足。</p>
+      <p>已有研究多位于服务端或平台API侧；难覆盖无API店铺后台，对MV3插件、自动翻页、异步等待与断点续传讨论不足。</p>
     </article>
     <article class="card s6-card" style="left:341px;--bar:#3B9FD8">
       <h3>断点二：维护环节</h3>
-      <p>重“抽得准/生成得对”，轻“改版后如何恢复”。模板失效检测、重新生成、回放验证、人工确认与版本回滚很少被纳入系统设计。</p>
+      <p>研究多关注“如何抽得准/生成得对”，平台改版后的失效检测、重新生成与回放验证很少纳入系统设计。</p>
     </article>
     <article class="card s6-card" style="left:634px;--bar:#4FAE9C">
-      <h3>断点三：使用与合规</h3>
-      <p>采集系统多面向开发者，中小卖家被夹在中间；口语诉求转条件的轻量方案较少，最小权限与本地处理缺少插件内实现。</p>
+      <h3>断点三：使用环节</h3>
+      <p>数据挖掘面向决策者，采集系统面向开发者，中小卖家被夹在中间；口语诉求到结构化条件的轻量方案仍较少。</p>
     </article>
-    <div class="s6-cta"><span><strong>本课题切入点：</strong>以 Chrome 插件为收敛载体，采用“低频大模型生成 + 高频确定性代码执行”，打通采集、维护与使用。</span></div>
+    <div class="s6-cta"><span><strong>本课题切入点：</strong>构建“一端一服务＋外部大模型”架构，以“低频大模型生成＋高频确定性代码执行”打通采集、维护与使用。</span></div>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="1:43" data-end="2:19">1:43–2:19 · 约 36 秒</p>
-    <p class="note-say">沿采集、维护、使用链路看有三处断点：采集难以覆盖无API的店铺后台；维护重生成、轻改版后的恢复，失效检测、回放验证、人工确认与版本回滚很少进入系统设计；使用环节，工具多面向开发者，口语转条件的轻量方案和插件内最小权限、本地处理都较欠缺。本课题以Chrome插件为载体，用“低频大模型生成＋高频确定性代码执行”打通三个环节。</p>
+    <p class="note-time" data-start="1:48" data-end="2:24">1:48–2:24 · 约 36 秒</p>
+    <p class="note-say">沿采集、维护、使用链路有三处断点：采集多在服务端或平台API侧，难覆盖无API店铺后台，对MV3插件、自动翻页、异步等待与断点续传讨论不足；维护多关注“如何抽得准、生成得对”，改版后的失效检测、重新生成与回放验证很少纳入系统设计；使用环节，数据挖掘面向决策者，采集系统面向开发者，中小卖家被夹在中间，口语转结构化条件的轻量方案仍较少。本课题因此构建“一端一服务＋外部大模型”架构，用“低频大模型生成＋高频确定性代码执行”打通三个环节。</p>
     <ul class="note-cues">
-      <li>三个断点按顶部箭头“采集 → 维护 → 使用与合规”顺序讲。</li>
-      <li>最后一句放慢、重读：“低频大模型生成 + 高频确定性代码执行”是全文主线，后续三项关键设计都会回到这句话。</li>
+      <li>三个断点按顶部箭头“采集 → 维护 → 使用”顺序讲。</li>
+      <li>最后一句放慢、重读：“低频大模型生成＋高频确定性代码执行”是全文主线，后续三项关键设计都会回到这句话。</li>
     </ul>
   </aside>
 </section>
 
-<!-- ==================== 07 目标与边界 ==================== -->
-<section class="slide content" data-title="研究目标、系统组成与合规边界" aria-label="第 7 页，共 18 页：研究目标与边界">
-  <header class="slide-header"><span class="badge">03</span><h2>研究目标、系统组成与合规边界</h2><span class="section-label">研究内容与方案</span></header>
+<!-- ==================== 07 内容与边界 ==================== -->
+<section class="slide content" data-title="研究内容、系统组成与合规边界" aria-label="第 7 页，共 18 页：研究内容与边界">
+  <header class="slide-header"><span class="badge">03</span><h2>研究内容、系统组成与合规边界</h2><span class="section-label">研究内容与方案</span></header>
   <div class="header-rule"></div>
   <div class="skyline" aria-hidden="true"></div>
   <div class="layer">
-    <div class="s7-banner"><strong>总体目标：</strong>设计并实现基于浏览器插件与大模型的商务数据采集与分析系统，模板格式预留多平台扩展能力。</div>
-    <article class="card s7-left">
-      <h3>三部分系统组成</h3>
-      <div class="s7-item"><span class="n">1</span><div><h4>用户端插件</h4><p>模板执行、稳定采集、本地筛选与导出</p></div></div>
-      <div class="s7-item"><span class="n">2</span><div><h4>训练端插件</h4><p>截图与HTML样本抓取、瘦身及上报</p></div></div>
-      <div class="s7-item"><span class="n">3</span><div><h4>模板维护服务</h4><p>模板生成、校验、回放与订阅分发</p></div></div>
+    <div class="s7-banner"><strong>总体目标：</strong>以1688店铺后台商品列表页为首期对象，构建“用户端插件＋模板维护服务”的商务数据采集与分析系统，模板格式预留多平台扩展能力。</div>
+    <article class="card s7-left two">
+      <h3>两部分系统组成</h3>
+      <div class="s7-item"><span class="n">1</span><div><h4>用户端插件</h4><p>模板与订阅、采集与存储、数据分析、页面采集与上报</p></div></div>
+      <div class="s7-item"><span class="n">2</span><div><h4>模板维护服务</h4><p>模板生产、模板运维</p></div></div>
     </article>
     <article class="card s7-col ok" style="left:404px">
       <header><svg class="icon" style="font-size:20px;stroke-width:2.4"><use href="#i-check"/></svg>明确要做</header>
       <ul>
-        <li>只采集用户本人已登录店铺的经营数据</li>
-        <li>最小权限声明与本地存储处理</li>
-        <li>限速访问、断点恢复与结果去重</li>
+        <li>只采集本人已登录店铺经营数据</li>
+        <li>最小权限、本地处理与限速访问</li>
+        <li>断点恢复、结果去重与版本回滚</li>
         <li>模板预留多平台扩展</li>
       </ul>
     </article>
@@ -1001,88 +1014,87 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
       <ul>
         <li>不采集竞品数据</li>
         <li>不采集买家个人信息</li>
-        <li>不实现验证码破解</li>
-        <li>不使用代理池绕过平台风控</li>
+        <li>不破解验证码或滑块</li>
+        <li>不使用代理池绕过风控</li>
       </ul>
     </article>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="2:19" data-end="2:51">2:19–2:51 · 约 32 秒</p>
-    <p class="note-say">目标是设计并实现这套系统，模板预留多平台扩展能力。系统分三部分：用户端插件负责模板执行、稳定采集、本地筛选与导出；训练端插件负责截图与HTML样本抓取、瘦身和上报；模板维护服务负责模板生成、校验、回放与订阅分发。边界上只采本人已登录店铺数据，不采竞品和买家个人信息，不破解验证码，不用代理池。</p>
+    <p class="note-time" data-start="2:24" data-end="2:56">2:24–2:56 · 约 32 秒</p>
+    <p class="note-say">总体目标是以1688店铺后台商品列表页为首期对象，构建“用户端插件＋模板维护服务”的商务数据采集与分析系统，模板格式预留多平台扩展能力。系统分两部分：用户端插件负责模板与订阅、采集与存储、数据分析和页面采集与上报；模板维护服务负责模板生产与模板运维。边界上只采集本人已登录店铺的经营数据，坚持最小权限、本地处理与限速访问，不采竞品和买家个人信息，不破解验证码或滑块，也不用代理池绕过风控。</p>
     <ul class="note-cues">
-      <li>左侧三个编号快速对应“用户端、训练端、服务端”。</li>
+      <li>左侧两个编号快速对应“用户端插件、模板维护服务”，强调是“两部分”而不是三部分。</li>
       <li>主动讲清“明确不做”的四条边界，这是评委关注的合规点。</li>
     </ul>
   </aside>
 </section>
 
 <!-- ==================== 08 总体架构 ==================== -->
-<section class="slide content" data-title="总体架构：两端一服务与外部大模型协同" aria-label="第 8 页，共 18 页：总体架构">
-  <header class="slide-header"><span class="badge">03</span><h2>总体架构：两端一服务与外部大模型协同</h2><span class="section-label">研究内容与方案</span></header>
+<section class="slide content" data-title="总体架构：一端一服务与外部大模型协同" aria-label="第 8 页，共 18 页：总体架构">
+  <header class="slide-header"><span class="badge">03</span><h2>总体架构：一端一服务与外部大模型协同</h2><span class="section-label">研究内容与方案</span></header>
   <div class="header-rule"></div>
   <div class="skyline" aria-hidden="true"></div>
   <div class="layer">
     <article class="card s8-left">
       <header>用户端插件（Chrome Manifest V3）</header>
       <div class="s8-grid">
-        <div class="s8-box"><strong>content script</strong><span>读取页面DOM与字段</span></div>
-        <div class="s8-box"><strong>service worker</strong><span>任务调度与断点恢复</span></div>
-        <div class="s8-box"><strong>chrome.storage / IndexedDB</strong><span>保存模板、配置与结果</span></div>
-        <div class="s8-box"><strong>本地交互界面</strong><span>筛选、导出与对话式分析</span></div>
+        <div class="s8-box"><strong>模板与订阅</strong><span>默认/自定义模板加载、校验、更新</span></div>
+        <div class="s8-box"><strong>采集与存储</strong><span>分页、等待、断点续传、去重、导出</span></div>
+        <div class="s8-box"><strong>数据分析</strong><span>自然语言筛选、对话式分析</span></div>
+        <div class="s8-box"><strong>页面采集与上报</strong><span>分段截图、HTML瘦身、HTTP上报</span></div>
       </div>
-    </article>
-    <article class="card s8-top">
-      <div class="head"><span class="ico"><svg class="icon"><use href="#i-wrench"/></svg></span><h3>训练端插件（面向服务商内部）</h3></div>
-      <p>长页面分段截图 · 商品区域HTML抓取与瘦身 · 页面信息封装与HTTP上报</p>
-    </article>
-    <span class="s8-upload">截图+HTML上报</span>
-    <span class="s8-down" aria-hidden="true">↓</span>
-    <article class="card s8-bottom">
-      <header>模板维护服务（Hermes 平台）</header>
-      <ul>
-        <li>Skill 沉淀模板维护流程，cron 触发失效检测</li>
-        <li>联合截图与DOM生成模板，校验、回放后入候选库</li>
-        <li>版本管理、模板订阅分发与人工确认发布</li>
-      </ul>
     </article>
     <span class="s8-sub">模板订阅</span>
     <span class="s8-swap" aria-hidden="true">⇄</span>
+    <article class="card s8-right">
+      <header>模板维护服务（Hermes 平台）</header>
+      <div class="s8-rows">
+        <div class="s8-row"><span class="s8-tag">模板生产</span><p>接收上报、截图+源码联合分析、生成模板</p></div>
+        <div class="s8-row"><span class="s8-tag">质量闸门</span><p>结构校验、选择器检查、样本回放</p></div>
+        <div class="s8-row"><span class="s8-tag">模板运维</span><p>cron失效检测、版本管理</p></div>
+        <div class="s8-row"><span class="s8-tag">知识沉淀</span><p>Skill沉淀维护流程、知识与踩坑记录</p></div>
+      </div>
+    </article>
     <div class="s8-banner">
       <svg class="icon"><use href="#i-ai"/></svg>
-      <span><strong>大模型分工：</strong>服务端多模态模型负责模板生成；客户端用户自选大模型负责意图理解（低频调用）。</span>
+      <span><strong>大模型分工：</strong>服务端多模态模型负责模板生成与维护；用户端自选模型负责意图理解及模板失效时的字段模糊定位兜底。</span>
     </div>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="2:51" data-end="3:28">2:51–3:28 · 约 37 秒</p>
-    <p class="note-say">总体架构是“两端一服务”。用户端插件基于Manifest V3，content script读页面，service worker调度任务、支持断点恢复，数据保存在本地。训练端插件上报截图和瘦身HTML；模板维护服务在Hermes平台上定时检测、联合截图与DOM生成模板，校验、回放、人工确认后发布。大模型只做低频生成与意图理解。</p>
+    <p class="note-time" data-start="2:56" data-end="3:34">2:56–3:34 · 约 38 秒</p>
+    <p class="note-say">总体架构是“一端一服务”。左边用户端插件基于Chrome Manifest V3，有四个模块：模板与订阅负责模板加载、校验与更新；采集与存储负责分页、等待、断点续传、去重和导出；数据分析负责自然语言筛选与对话式分析；页面采集与上报负责分段截图、HTML瘦身和HTTP上报。右边模板维护服务运行在Hermes平台，包括模板生产、质量闸门、模板运维和知识沉淀，通过模板订阅与插件端协同。底部是大模型分工：服务端多模态模型负责模板生成与维护，用户端自选模型负责意图理解及模板失效时的字段模糊定位兜底。</p>
     <ul class="note-cues">
-      <li>左→右：先点一下用户端四个模块的职责，再沿“截图+HTML上报”箭头讲右列，最后回到“模板订阅”。</li>
-      <li>强调底部“大模型分工”：服务端多模态模型生成模板、客户端自选模型理解意图，均为低频调用。</li>
+      <li>左→右：先点用户端四个功能模块，再讲模板维护服务的四行职责，最后回到中间“模板订阅”。</li>
+      <li>强调底部“大模型分工”：服务端多模态模型生成与维护模板，用户端自选模型负责意图理解与失效兜底。</li>
     </ul>
   </aside>
 </section>
 
-<!-- ==================== 09 基本内容与指标 ==================== -->
-<section class="slide content" data-title="研究基本内容与量化目标" aria-label="第 9 页，共 18 页：研究内容与指标">
-  <header class="slide-header"><span class="badge">03</span><h2>研究基本内容与量化目标</h2><span class="section-label">研究内容与方案</span></header>
+<!-- ==================== 09 五项内容与指标 ==================== -->
+<section class="slide content" data-title="五项研究内容与量化目标" aria-label="第 9 页，共 18 页：研究内容与指标">
+  <header class="slide-header"><span class="badge">03</span><h2>五项研究内容与量化目标</h2><span class="section-label">研究内容与方案</span></header>
   <div class="header-rule"></div>
   <div class="skyline" aria-hidden="true"></div>
   <div class="layer">
-    <article class="card s9-card" style="left:48px;top:86px">
+    <article class="card s9-card" style="left:48px;top:82px">
       <div class="head"><span class="n">01</span><h3>需求分析与总体设计</h3></div>
-      <p>调研字段分布、分页机制与交互流程；对比八爪鱼、火车头、集搜客；完成架构、DSL、接口与存储设计。</p>
+      <p>调研字段、分页与交互流程；对比八爪鱼、火车头、集搜客；完成架构、模板模型、筛选条件模型、接口与存储设计。</p>
     </article>
-    <article class="card s9-card" style="left:490px;top:86px">
+    <article class="card s9-card" style="left:341px;top:82px">
       <div class="head"><span class="n">02</span><h3>模板模型与前端采集</h3></div>
-      <p>设计模板DSL并经JSON Schema校验；支持自动翻页、等待、重试、限速、去重、断点续传与CSV/Excel导出。</p>
+      <p>实现默认/自定义模板加载、校验与执行；支持自动分页、异步等待、断点续传、重试、限速、去重、持久化与CSV/Excel导出。</p>
     </article>
-    <article class="card s9-card" style="left:48px;top:228px">
+    <article class="card s9-card" style="left:634px;top:82px">
       <div class="head"><span class="n">03</span><h3>多模态生成与闭环维护</h3></div>
-      <p>训练端上报截图与HTML；服务端生成模板、回放测试、人工确认与发布；支持用户自定义与对话修改。</p>
+      <p>用户端插件上报截图与瘦身HTML；服务端联合分析生成模板，完成校验、回放、失效检测、版本管理与订阅发布。</p>
     </article>
-    <article class="card s9-card" style="left:490px;top:228px">
-      <div class="head"><span class="n">04</span><h3>自然语言筛选与验证</h3></div>
-      <p>受约束Schema将口语转为“字段—运算符—阈值”；完成系统集成、三层次测试与真实环境验收。</p>
+    <article class="card s9-card" style="left:195px;top:218px">
+      <div class="head"><span class="n">04</span><h3>自然语言筛选与对话分析</h3></div>
+      <p>将口语诉求转换为“字段—运算符—阈值”；客户端意图理解，Schema校验后本地执行筛选，支持对话式分析。</p>
+    </article>
+    <article class="card s9-card" style="left:488px;top:218px">
+      <div class="head"><span class="n">05</span><h3>系统实现、测试与验证</h3></div>
+      <p>完成两端编码、集成与部署；设计≥30个测试用例，开展单元、集成、端到端测试与真实店铺验收。</p>
     </article>
     <p class="s9-label">预期量化指标</p>
     <div class="s9-stats">
@@ -1094,10 +1106,10 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     </div>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="3:28" data-end="3:52">3:28–3:52 · 约 24 秒</p>
-    <p class="note-say">研究内容分四块：需求分析与总体设计、模板模型与前端采集、多模态生成与闭环维护、自然语言筛选与验证。量化目标是：核心功能不少于15个，测试用例不少于30个，真实验收不少于3轮，数据规模不少于1000条，字段完整率不低于95%。</p>
+    <p class="note-time" data-start="3:34" data-end="4:02">3:34–4:02 · 约 28 秒</p>
+    <p class="note-say">研究内容有五项：需求分析与总体设计、模板模型与前端采集、多模态生成与闭环维护、自然语言筛选与对话分析、系统实现、测试与验证。量化目标是：核心功能点不少于15个，测试用例不少于30个，真实验收不少于3轮，商品规模不少于1000条，字段完整率不低于95%。</p>
     <ul class="note-cues">
-      <li>四张卡片一笔带过，不展开细节。</li>
+      <li>五张卡片按 01–05 快速带过，不展开细节。</li>
       <li>五个量化指标逐个点出，后面第 15 页验收会再次对应到这些数字。</li>
     </ul>
   </aside>
@@ -1150,7 +1162,7 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     </article>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="3:52" data-end="4:25">3:52–4:25 · 约 33 秒</p>
+    <p class="note-time" data-start="4:02" data-end="4:35">4:02–4:35 · 约 33 秒</p>
     <p class="note-say">关键设计一是模板DSL与前端确定性采集。DSL描述平台、字段、翻页、等待、限速和版本，先经JSON Schema校验再执行；执行链路是加载、校验、确定性执行、去重持久化、导出，大模型不参与逐条采集。稳定性上支持自动分页与等待、限速重试、断点续传、结果去重、本地持久化，并应对service worker被回收的问题。</p>
     <ul class="note-cues">
       <li>指左侧 DSL 结构，只读出顶层字段，不逐项念子字段。</li>
@@ -1176,12 +1188,12 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     <article class="card s11-card" style="left:48px">
       <span class="ico"><svg class="icon"><use href="#i-image"/></svg></span>
       <h3>“截图看布局，源码定选择器”</h3>
-      <p>训练端同时提供分段截图与瘦身后的DOM源码，双通道互补降低多模态模型误判。</p>
+      <p>用户端插件上报分段截图与瘦身后的DOM源码，双通道互补降低多模态模型误判。</p>
     </article>
     <article class="card s11-card" style="left:341px">
       <span class="ico"><svg class="icon"><use href="#i-check-sq"/></svg></span>
       <h3>候选隔离，发布前多重闸门</h3>
-      <p>结构校验 → 选择器有效性检查 → 样本回放测试 → 人工抽查确认，错误挡在发布之前。</p>
+      <p>结构校验 → 选择器有效性检查 → 样本回放测试 → 订阅发布，把错误挡在发布之前。</p>
     </article>
     <article class="card s11-card" style="left:634px">
       <span class="ico"><svg class="icon"><use href="#i-rotate"/></svg></span>
@@ -1191,8 +1203,8 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     <p class="s11-note">补充机制：多页结构可补充中间页、尾页样本；自定义模板生成后可通过对话继续修改并保存在本地。</p>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="4:25" data-end="5:01">4:25–5:01 · 约 36 秒</p>
-    <p class="note-say">关键设计二是多模态模板生成与闭环维护，六步流程：定时失效检测、双通道页面分析、生成模板、校验回放、人工确认、发布分发。核心是“截图看布局，源码定选择器”，训练端同时提供分段截图和瘦身DOM，降低模型误判。候选模板与线上隔离，发布前经过结构校验、选择器检查、样本回放和人工抽查，异常可回滚；用户也能提交HTML与截图生成自定义模板。</p>
+    <p class="note-time" data-start="4:35" data-end="5:11">4:35–5:11 · 约 36 秒</p>
+    <p class="note-say">关键设计二是多模态模板生成与闭环维护，六步流程：定时失效检测、双通道页面分析、生成模板、校验回放、人工确认、发布分发。核心是“截图看布局，源码定选择器”，用户端插件上报分段截图和瘦身DOM源码，双通道互补降低模型误判。候选模板与线上隔离，发布前经过结构校验、选择器有效性检查、样本回放测试，再到订阅发布，把错误挡在发布之前，异常可版本回滚；用户也能提交HTML与截图生成自定义模板并对话修改。</p>
     <ul class="note-cues">
       <li>沿顶部六步箭头从左到右走一遍，不每步停留。</li>
       <li>重点讲三个卡片标题：“截图看布局，源码定选择器”“候选隔离，多重闸门”“版本管理与自定义模板”。</li>
@@ -1217,13 +1229,13 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     <div class="s12-flow" aria-label="自然语言筛选五步流程">
       <div class="s12-step"><h3>自然语言诉求</h3><p>用户口语/省略表达</p></div>
       <span class="s12-step-a">›</span>
-      <div class="s12-step"><h3>客户端大模型</h3><p>理解意图、提取字段</p></div>
+      <div class="s12-step"><h3>用户自选大模型</h3><p>客户端意图理解</p></div>
       <span class="s12-step-a">›</span>
       <div class="s12-step"><h3>条件Schema校验</h3><p>约束字段、运算符、值域</p></div>
       <span class="s12-step-a">›</span>
-      <div class="s12-step"><h3>确定性代码执行</h3><p>结果稳定、可复现</p></div>
+      <div class="s12-step"><h3>确定性代码执行</h3><p>本地结果稳定、可复现</p></div>
       <span class="s12-step-a">›</span>
-      <div class="s12-step"><h3>筛选与分析</h3><p>结合上下文对话反馈</p></div>
+      <div class="s12-step"><h3>筛选与对话分析</h3><p>结合上下文继续追问</p></div>
     </div>
     <article class="card s12-bottom" style="left:48px">
       <span class="pill">采集前</span>
@@ -1235,99 +1247,89 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     </article>
     <article class="card s12-bottom" style="left:638px;width:274px">
       <span class="pill">异常兜底</span>
-      <p>歧义时主动澄清；模型不可用时提供手动筛选</p>
+      <p>模型不可用时手动筛选；模板失效时由自选模型做字段模糊定位</p>
     </article>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="5:01" data-end="5:27">5:01–5:27 · 约 26 秒</p>
-    <p class="note-say">关键设计三是自然语言筛选。用户说“最近30天卖不动、库存还很多”，客户端大模型把它转成受约束条件，如销量不高于阈值X且库存不低于阈值Y，经Schema校验后交给确定性代码执行，结果稳定可复现。歧义时主动澄清，模型不可用时提供手动筛选兜底。</p>
+    <p class="note-time" data-start="5:11" data-end="5:39">5:11–5:39 · 约 28 秒</p>
+    <p class="note-say">关键设计三是自然语言筛选与对话式分析。用户说“最近30天卖不动、库存还很多”，用户自选大模型在客户端理解意图，把它转成受约束条件，如销量不高于阈值X且库存不低于阈值Y，经Schema校验后交给确定性代码在本地执行，结果稳定可复现，并可结合上下文继续追问。模型不可用时可以手动筛选；模板失效时由自选模型做字段模糊定位。</p>
     <ul class="note-cues">
-      <li>先念左上示例，再沿中间五步链路讲到“筛选与分析”。</li>
-      <li>强调大模型只负责“理解意图”，执行与筛选由确定性代码完成；底部三个场景可快速带过。</li>
+      <li>先念左上示例，再沿中间五步链路讲到“筛选与对话分析”。</li>
+      <li>强调意图理解由用户自选大模型完成，执行与筛选由确定性代码完成；底部三个场景快速带过。</li>
     </ul>
   </aside>
 </section>
 
 <!-- ==================== 13 问题与应对 ==================== -->
-<section class="slide content" data-title="拟解决的主要问题与应对思路" aria-label="第 13 页，共 18 页：关键问题与应对">
-  <header class="slide-header"><span class="badge">03</span><h2>拟解决的主要问题与应对思路</h2><span class="section-label">研究内容与方案</span></header>
+<section class="slide content" data-title="拟解决的关键问题与应对思路" aria-label="第 13 页，共 18 页：关键问题与应对">
+  <header class="slide-header"><span class="badge">03</span><h2>拟解决的关键问题与应对思路</h2><span class="section-label">研究内容与方案</span></header>
   <div class="header-rule"></div>
   <div class="skyline" aria-hidden="true"></div>
   <div class="layer">
-    <div class="s13-row" style="top:85px">
-      <h3>01 模板表达力与可校验性</h3>
-      <p>平台字段与翻页差异大，选择器失效与版本兼容</p>
-      <strong>模板DSL描述差异 + JSON Schema校验 + 版本兼容机制</strong>
+    <div class="s13-row" style="top:86px">
+      <h3>01 模板表达、校验与闭环维护</h3>
+      <p>平台字段与翻页差异大；多模态模型可能生成结构错误或无效选择器；定时检测存在误报漏报。</p>
+      <strong>模板DSL + JSON Schema校验；截图看布局、源码定选择器；样本回放 + 版本回滚。</strong>
     </div>
-    <div class="s13-row" style="top:155px">
-      <h3>02 插件端长流程稳定性</h3>
-      <p>service worker回收、异步等待、断网与重复数据</p>
-      <strong>持久化任务状态 + 断点续传 + 限速重试与去重</strong>
+    <div class="s13-row" style="top:192px">
+      <h3>02 插件端长流程采集稳定性</h3>
+      <p>Manifest V3的service worker会被浏览器回收；异步加载、翻页状态丢失、网络中断与重复数据影响完整性。</p>
+      <strong>可恢复任务状态 + 断点续传 + 限速重试 + 结果去重，异常后继续并核对结果。</strong>
     </div>
-    <div class="s13-row" style="top:225px">
-      <h3>03 模板维护闭环可靠性</h3>
-      <p>模型结构错误或无效选择器，检测存在误报漏报</p>
-      <strong>双通道分析 + 样本回放 + 人工确认 + 版本回滚</strong>
-    </div>
-    <div class="s13-row" style="top:295px">
-      <h3>04 自然语言稳定转换</h3>
-      <p>口语歧义与省略，模型输出格式和值域不稳定</p>
-      <strong>受约束条件Schema + 输出校验 + 歧义澄清 + 手动兜底</strong>
-    </div>
-    <div class="s13-row" style="top:365px">
-      <h3>05 易用性与合规兼顾</h3>
-      <p>安装、配置、Token与异常处理门槛高</p>
-      <strong>简化交互引导 + 最小权限 + 本地处理 + 边界声明</strong>
+    <div class="s13-row" style="top:298px">
+      <h3>03 自然语言转换与易用合规兼顾</h3>
+      <p>用户口语存在歧义、省略和模糊表达；模型输出格式与值域不稳定；安装、配置与异常处理门槛高。</p>
+      <strong>受约束条件Schema + 输出校验 + 歧义澄清 + 手动兜底；简化交互并明确最小权限边界。</strong>
     </div>
     <div class="s13-note">核心原则：大模型承担低频生成与意图理解；高频采集执行与筛选由确定性代码完成。</div>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="5:27" data-end="5:53">5:27–5:53 · 约 26 秒</p>
-    <p class="note-say">对应五个关键问题——模板表达力、长流程稳定性、维护闭环、自然语言转换、易用性与合规，我的思路分别是DSL加Schema、断点续传、双通道加回滚、受约束Schema加兜底、最小权限加本地处理。核心原则是大模型负责低频生成与意图理解，高频执行交给确定性代码。</p>
+    <p class="note-time" data-start="5:39" data-end="6:12">5:39–6:12 · 约 33 秒</p>
+    <p class="note-say">这页把前面的设计收束为三个关键问题：一是模板的表达、校验与闭环维护，用模板DSL加JSON Schema校验，截图看布局、源码定选择器，再靠样本回放和版本回滚兜底；二是插件端长流程采集稳定性，用可恢复任务状态、断点续传、限速重试与结果去重，异常后继续并核对结果；三是自然语言转换与易用合规兼顾，用受约束Schema、输出校验、歧义澄清与手动兜底，同时简化交互、明确最小权限边界。核心原则是大模型负责低频生成与意图理解，高频执行与筛选交给确定性代码。</p>
     <ul class="note-cues">
       <li>这是对第 10–12 页的收束，语速可以稍快，逐行点“问题—应对”。</li>
-      <li>结尾重读底部“核心原则”，与第 6 页切入点呼应。</li>
+      <li>结尾重读底部“核心原则”，与第 6 页“一端一服务”切入点呼应。</li>
     </ul>
   </aside>
 </section>
 
-<!-- ==================== 14 研究方法 ==================== -->
-<section class="slide content" data-title="研究方法与技术路线：分阶段MVP迭代" aria-label="第 14 页，共 18 页：研究方法与技术路线">
-  <header class="slide-header"><span class="badge">04</span><h2>研究方法与技术路线：分阶段MVP迭代</h2><span class="section-label">研究计划与保障</span></header>
+<!-- ==================== 14 技术路线 ==================== -->
+<section class="slide content" data-title="技术路线与分阶段MVP迭代" aria-label="第 14 页，共 18 页：技术路线与MVP">
+  <header class="slide-header"><span class="badge">04</span><h2>技术路线与分阶段MVP迭代</h2><span class="section-label">研究计划与保障</span></header>
   <div class="header-rule"></div>
   <div class="skyline" aria-hidden="true"></div>
   <div class="layer">
-    <p class="s14-sub">原型迭代主线（每轮验证后再进入下一阶段）</p>
+    <p class="s14-route"><strong>总体路线：</strong>文献与需求调研 → 模板模型与插件采集原型 → 多模态模板生成与闭环维护 → 自然语言筛选与对话式分析 → 系统测试与验收</p>
     <div class="s14-steps" aria-label="MVP 五个阶段">
-      <div class="s14-step">采集通道</div>
-      <div class="s14-step">自用导出</div>
-      <div class="s14-step">模板订阅</div>
-      <div class="s14-step">自然语言筛选</div>
-      <div class="s14-step">自动维护</div>
+      <div class="s14-step"><b>采集通道验证</b><span>验证登录态页面内采集</span></div>
+      <div class="s14-step"><b>自用导出</b><span>完成CSV/Excel导出</span></div>
+      <div class="s14-step"><b>模板订阅</b><span>打通订阅更新流程</span></div>
+      <div class="s14-step"><b>自然语言筛选</b><span>意图理解+Schema执行</span></div>
+      <div class="s14-step"><b>自动维护</b><span>失效检测+候选模板</span></div>
     </div>
-    <article class="card s14-card" style="left:48px;top:196px">
-      <h3>文献研究法</h3>
-      <p>梳理网页抽取、浏览器扩展、大模型抽取、NL查询与合规脉络，支撑方案设计。</p>
+    <article class="card s14-card" style="left:48px;top:190px">
+      <h3>用户端</h3>
+      <p>Chrome Manifest V3＋原生HTML/CSS/JS；content script执行模板，service worker调度；chrome.storage与IndexedDB存储；兼容Chrome 110+。</p>
     </article>
-    <article class="card s14-card" style="left:490px;top:196px">
-      <h3>需求调研与竞品分析</h3>
-      <p>观察1688后台字段与分页流程，对比八爪鱼、火车头、集搜客，明确真实边界。</p>
+    <article class="card s14-card" style="left:490px;top:190px">
+      <h3>服务端</h3>
+      <p>Hermes智能体平台；api_server接收上报；Skill沉淀维护流程；cron定时检测；视觉模型看布局、OCR兜底，源码定选择器。</p>
     </article>
-    <article class="card s14-card" style="left:48px;top:326px">
-      <h3>模型与规则结合</h3>
-      <p>DSL+Schema表达模板；“截图+源码”双通道生成与回放；意图理解后代码执行。</p>
+    <article class="card s14-card" style="left:48px;top:312px">
+      <h3>大模型</h3>
+      <p>服务商多模态模型负责模板生成与维护；用户自选大模型负责客户端意图理解及模板失效时的字段模糊定位兜底。</p>
     </article>
-    <article class="card s14-card" style="left:490px;top:326px">
-      <h3>实验测试与对比评估</h3>
-      <p>统计完整率、成功率、恢复时间与筛选耗时，与人工导出、API及同类工具对比。</p>
+    <article class="card s14-card" style="left:490px;top:312px">
+      <h3>数据与接口</h3>
+      <p>POST /template-collect上报platform、page_url、screenshots、html_fragment等；模板DSL与筛选条件Schema校验；支持CSV/Excel导出。</p>
     </article>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="5:53" data-end="6:11">5:53–6:11 · 约 18 秒</p>
-    <p class="note-say">研究方法采用文献研究、需求调研与竞品分析、模型与规则结合、实验测试与对比评估；技术路线按采集通道、自用导出、模板订阅、自然语言筛选、自动维护五个阶段做MVP迭代。</p>
+    <p class="note-time" data-start="6:12" data-end="6:54">6:12–6:54 · 约 42 秒</p>
+    <p class="note-say">技术路线按“文献与需求调研→模板模型与插件采集原型→多模态模板生成与闭环维护→自然语言筛选与对话式分析→系统测试与验收”推进，并分五个MVP阶段迭代：采集通道验证、自用导出、模板订阅、自然语言筛选和自动维护。技术选型上，用户端用Chrome Manifest V3加原生HTML/CSS/JS，兼容Chrome 110以上；服务端基于Hermes平台，cron定时检测，视觉模型看布局、源码定选择器；大模型由服务商多模态模型负责模板生成与维护，用户自选模型负责客户端意图理解与失效兜底；接口通过POST /template-collect上报截图与HTML片段，模板和筛选条件都做Schema校验。</p>
     <ul class="note-cues">
-      <li>指顶部五个阶段色块，强调“每轮验证后再进入下一阶段”。</li>
-      <li>不必展开四张方法卡片，评委问到再回看。</li>
+      <li>先读顶部“总体路线”，再从左到右点五个 MVP 阶段；不要逐字念每张技术选型卡。</li>
+      <li>四张技术选型卡按“用户端—服务端—大模型—数据与接口”点出关键词，评委追问时再回看。</li>
     </ul>
   </aside>
 </section>
@@ -1346,27 +1348,27 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     </article>
     <article class="card s15-accept">
       <h3>真实环境验收与对比评估</h3>
-      <p>在真实1688店铺后台完成 <strong>≥3轮验收</strong>，验证 <strong>≥1000条</strong> 商品规模，字段完整率 <strong>≥95%</strong>。</p>
+      <p>在真实1688店铺后台完成 <strong>≥3轮验收</strong>，验证 <strong>≥1000条</strong> 商品规模，字段完整率 <strong>≥95%</strong>；系统验收阶段现场重新演示。</p>
       <div class="s15-kpis"><span class="s15-kpi">字段完整率</span><span class="s15-kpi">采集成功率</span><span class="s15-kpi">异常恢复时间</span></div>
       <p class="s15-compare">对比对象：人工逐页导出、平台API方式、同类采集工具；比较效率、门槛、成本与合规性。</p>
     </article>
     <p class="s15-risk-title">重点风险与保障措施</p>
     <article class="card s15-risk" style="left:48px">
-      <h4>平台改版</h4><p>定时检测 + 候选模板 + 回滚</p>
+      <h4>平台改版</h4><p>定时检测 + 回放测试 + 回滚</p>
     </article>
     <article class="card s15-risk" style="left:267px">
       <h4>平台风控</h4><p>限速访问 + 只采自有数据</p>
     </article>
     <article class="card s15-risk" style="left:486px">
-      <h4>模型误判</h4><p>结构校验 + 回放 + 手动兜底</p>
+      <h4>模板失效</h4><p>结构校验 + 大模型模糊匹配</p>
     </article>
     <article class="card s15-risk" style="left:705px">
       <h4>进度风险</h4><p>里程碑检查 + 定期导师汇报</p>
     </article>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="6:11" data-end="6:42">6:11–6:42 · 约 31 秒</p>
-    <p class="note-say">测试分单元、集成、端到端三层，用例不少于30个；在真实1688店铺后台完成不少于3轮验收，重点看字段完整率、采集成功率和异常恢复时间。风险方面，针对平台改版、风控、模型误判和进度风险，分别准备定时检测与回滚、限速与只采自有数据、结构校验与手动兜底、里程碑检查与定期汇报。</p>
+    <p class="note-time" data-start="6:54" data-end="7:25">6:54–7:25 · 约 31 秒</p>
+    <p class="note-say">测试分单元、集成、端到端三层，用例不少于30个；在真实1688店铺后台完成不少于3轮验收，验证不少于1000条商品规模，字段完整率不低于95%，重点看字段完整率、采集成功率和异常恢复时间，并在系统验收阶段现场重新演示。风险方面，针对平台改版、平台风控、模板失效和进度风险，分别准备定时检测、回放测试与回滚，限速访问与只采自有数据，结构校验与大模型模糊匹配，以及里程碑检查和定期导师汇报。</p>
     <ul class="note-cues">
       <li>左卡讲测试三层，右卡讲验收指标与对比对象。</li>
       <li>底部四个风险卡片用“风险—措施”一一对应，语速稍快。</li>
@@ -1375,51 +1377,62 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
 </section>
 
 <!-- ==================== 16 进度安排 ==================== -->
-<section class="slide content" data-title="研究进度安排与阶段任务" aria-label="第 16 页，共 18 页：进度安排">
-  <header class="slide-header"><span class="badge">04</span><h2>研究进度安排与阶段任务</h2><span class="section-label">研究计划与保障</span></header>
+<section class="slide content" data-title="研究进度安排：六个阶段推进" aria-label="第 16 页，共 18 页：进度安排">
+  <header class="slide-header"><span class="badge">04</span><h2>研究进度安排：六个阶段推进</h2><span class="section-label">研究计划与保障</span></header>
   <div class="header-rule"></div>
   <div class="skyline" aria-hidden="true"></div>
   <div class="layer">
-    <div class="s16-line" aria-hidden="true"></div>
-    <span class="s16-dot now" style="left:138px"></span>
-    <span class="s16-dot next" style="left:358px"></span>
-    <span class="s16-dot next" style="left:578px"></span>
-    <span class="s16-dot next" style="left:798px"></span>
-    <div class="s16-current">当前节点</div>
-    <article class="card s16-card now" style="left:48px">
+    <article class="card s16-card now" style="left:48px;top:86px">
+      <span class="s16-no">01</span>
       <h3>调研与开题</h3>
+      <span class="s16-flag">当前</span>
       <time>2026.10.23—2027.01.02</time>
-      <p>参考文献≥15篇（外文≥5、近三年≥3）；完成任务书、开题报告和需求规格说明书初稿，参加开题答辩并根据意见修改。</p>
+      <p>开题与双向选题，明确任务并下达任务书；阅读文献≥15篇（外文≥5、近三年≥3），完成开题报告并参加开题答辩。</p>
     </article>
-    <article class="card s16-card" style="left:268px">
-      <h3>需求与设计</h3>
-      <time>2027.01.03—03.03</time>
-      <p>完成修改后的任务书、开题报告和论文正文内文献综述；完成架构、DSL、接口与存储设计；关键技术验证与原型开发；配合中期检查。</p>
+    <article class="card s16-card" style="left:341px;top:86px">
+      <span class="s16-no">02</span>
+      <h3>修改完善与中期自查</h3>
+      <time>2027.01.03—2027.01.19</time>
+      <p>完成任务书、开题报告和论文正文内文献综述修改；接受导师中期自查。</p>
     </article>
-    <article class="card s16-card" style="left:488px">
+    <article class="card s16-card" style="left:634px;top:86px">
+      <span class="s16-no">03</span>
+      <h3>需求分析与系统设计</h3>
+      <time>2027.01.20—2027.03.03</time>
+      <p>完成用例与业务流程建模；完成总体架构、模块划分、数据流与部署方案；完成模板模型、筛选条件Schema、接口与存储结构设计。</p>
+    </article>
+    <article class="card s16-card" style="left:48px;top:292px">
+      <span class="s16-no">04</span>
       <h3>开发与测试</h3>
-      <time>2027.03.04—04.13</time>
-      <p>完成三组件编码集成；设计≥30个测试用例；开展≥3轮真实店铺验收并修复缺陷。</p>
+      <time>2027.03.04—2027.04.05</time>
+      <p>完成用户端插件与模板维护服务核心功能、集成部署；执行≥30个测试用例与≥3轮真实店铺验收，字段完整率≥95%。</p>
     </article>
-    <article class="card s16-card" style="left:708px">
-      <h3>论文与答辩</h3>
-      <time>2027.04.14—05.21</time>
-      <p>完成论文初稿、修改、查重、AIGC检测与盲审；准备答辩材料（正文≥10000字）。</p>
+    <article class="card s16-card" style="left:341px;top:292px">
+      <span class="s16-no">05</span>
+      <h3>系统验收</h3>
+      <time>2027.04.06—2027.04.13</time>
+      <p>参与系统验收答辩，在答辩环节重新演示系统。</p>
+    </article>
+    <article class="card s16-card" style="left:634px;top:292px">
+      <span class="s16-no">06</span>
+      <h3>论文撰写与答辩</h3>
+      <time>2027.04.14—2027.05.21</time>
+      <p>完成论文初稿、定稿、查重、AIGC检测、盲审与抽检；准备答辩PPT、系统演示视频和部署文档；参与正式答辩，并根据答辩意见修改论文终稿，正文≥10000字。</p>
     </article>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="6:42" data-end="7:08">6:42–7:08 · 约 26 秒</p>
-    <p class="note-say">进度上，目前处于调研与开题阶段；1月3日到3月3日完成修改后的开题报告、论文正文内文献综述，以及架构设计和原型开发，配合中期检查；3月4日到4月13日完成编码集成、测试与真实店铺验收；4月14日到5月21日完成论文、查重、检测、盲审和答辩。</p>
+    <p class="note-time" data-start="7:25" data-end="7:57">7:25–7:57 · 约 32 秒</p>
+    <p class="note-say">进度按六个阶段推进：调研与开题阶段是当前节点，到1月2日完成开题答辩；1月3日到1月19日修改完善并接受导师中期自查；1月20日到3月3日完成需求分析与系统设计；3月4日到4月5日完成开发与测试，执行不少于30个测试用例和不少于3轮真实店铺验收；4月6日到4月13日参加系统验收答辩并重新演示系统；4月14日到5月21日完成论文撰写、查重、检测、盲审和正式答辩。</p>
     <ul class="note-cues">
-      <li>按时间轴从左到右，第一张卡片是“当前节点”，可指一下橙色标记。</li>
-      <li>第二阶段按最新任务书表述为“论文正文内文献综述”，不要再说成单独的文献综述文档。</li>
+      <li>按 01→06 顺序，每个阶段只读“阶段名 + 时间 + 一个关键词”；01 卡带“当前”标记。</li>
+      <li>02 阶段按最新任务书表述为“论文正文内文献综述”，不要再说成单独的文献综述文档。</li>
     </ul>
   </aside>
 </section>
 
 <!-- ==================== 17 预期成果与保障 ==================== -->
-<section class="slide content" data-title="预期成果、特色创新与质量保障" aria-label="第 17 页，共 18 页：预期成果与保障">
-  <header class="slide-header"><span class="badge">04</span><h2>预期成果、特色创新与质量保障</h2><span class="section-label">研究计划与保障</span></header>
+<section class="slide content" data-title="预期成果、创新点与质量保障" aria-label="第 17 页，共 18 页：预期成果与保障">
+  <header class="slide-header"><span class="badge">04</span><h2>预期成果、创新点与质量保障</h2><span class="section-label">研究计划与保障</span></header>
   <div class="header-rule"></div>
   <div class="skyline" aria-hidden="true"></div>
   <div class="layer">
@@ -1427,38 +1440,38 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
       <h3>预期交付成果</h3>
       <div class="s17-item">
         <svg class="icon"><use href="#i-monitor"/></svg>
-        <div><h4>可运行系统</h4><p>用户端插件、训练端插件<br>与模板维护服务完成部署集成</p></div>
+        <div><h4>可运行系统</h4><p>用户端插件与模板维护服务<br>完成编码、集成、部署与演示</p></div>
       </div>
       <div class="s17-item">
         <svg class="icon"><use href="#i-file"/></svg>
-        <div><h4>完整过程文档</h4><p>需求规格、系统设计、测试报告、<br>部署与使用文档、用户手册</p></div>
+        <div><h4>完整过程文档</h4><p>需求规格、系统设计、测试报告、<br>部署文档、用户手册</p></div>
       </div>
       <div class="s17-item">
         <svg class="icon"><use href="#i-cap"/></svg>
-        <div><h4>毕业论文</h4><p>正文不少于10000字，<br>配套系统演示视频</p></div>
+        <div><h4>毕业论文</h4><p>正文不少于10000字，<br>配套答辩PPT与系统演示视频</p></div>
       </div>
     </article>
     <article class="card s17-feature" style="top:86px;height:102px">
-      <h3>特色一｜插件载体贴近真实业务</h3>
-      <p>Manifest V3插件携带用户真实登录态在页面内采集，<br>覆盖无API后台，避免重复对接平台API。</p>
+      <h3>形态创新｜轻量级插件闭环</h3>
+      <p>将模板化采集与自然语言筛选收敛到浏览器插件，通过插件上报样本、服务端维护模板、订阅下发形成闭环。</p>
     </article>
     <article class="card s17-feature" style="top:198px;height:102px">
-      <h3>特色二｜模板全生命周期维护</h3>
-      <p>将失效检测、多模态生成、样本回放、人工确认与版本分发纳入同一闭环，<br>而非一次性生成规则。</p>
+      <h3>机制创新｜模板生命周期管理</h3>
+      <p>将模板维护从人工修改选择器升级为“失效检测—页面分析—模板生成—回放测试—发布”的闭环，并支持订阅更新。</p>
     </article>
     <article class="card s17-feature" style="top:310px;height:104px">
-      <h3>特色三｜能力与成本合规平衡</h3>
-      <p>低频大模型 + 高频确定性代码；<br>自然语言经受约束Schema落地，结果可复现且本地处理。</p>
+      <h3>交互创新｜自然语言受控转换</h3>
+      <p>以“自然语言→结构化筛选条件”替代复杂筛选面板；意图理解由用户端模型完成，采集执行由代码完成。</p>
     </article>
     <div class="s17-tags">
       <span>最小权限声明</span><span>本地存储与处理</span><span>候选未确认不发布</span><span>Git版本管理</span><span>文档与代码同步</span>
     </div>
   </div>
   <aside class="notes">
-    <p class="note-time" data-start="7:08" data-end="7:33">7:08–7:33 · 约 25 秒</p>
-    <p class="note-say">预期交付可运行系统、完整过程文档和不少于10000字的毕业论文。特色有三：插件载体贴近真实业务，携带登录态覆盖无API后台；模板全生命周期维护，把检测、生成、回放、确认和版本分发纳入闭环；低频大模型加高频确定性代码，兼顾能力、成本与合规。</p>
+    <p class="note-time" data-start="7:57" data-end="8:24">7:57–8:24 · 约 27 秒</p>
+    <p class="note-say">预期交付可运行系统、完整过程文档和不少于10000字的毕业论文。创新点有三：形态创新，将模板化采集与自然语言筛选收敛到轻量级浏览器插件，插件上报样本、服务端维护模板、订阅下发形成闭环；机制创新，将模板维护升级为“失效检测—页面分析—模板生成—回放测试—发布”的生命周期闭环；交互创新，以自然语言到结构化筛选条件的受控转换替代复杂筛选面板，意图理解由用户端模型完成，采集执行由代码完成。</p>
     <ul class="note-cues">
-      <li>左侧三项交付成果快速带过；右侧三点特色是评委提问高频区，语速放慢。</li>
+      <li>左侧三项交付成果快速带过；右侧三点创新是评委提问高频区，语速放慢。</li>
       <li>底部质量保障五个标签可只点出“最小权限”“候选未确认不发布”“Git 版本管理”。</li>
     </ul>
   </aside>
@@ -1475,9 +1488,9 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   </div>
   <h2 class="closing-title">恳请各位老师批评指正</h2>
   <div class="closing-topic">基于浏览器插件与大模型的商务数据采集与分析系统设计与实现</div>
-  <div class="closing-pill">软件工程 · 软件2301 · 2312190627</div>
+  <div class="closing-pill">汇报人：金理炫　指导教师：谢波</div>
   <aside class="notes">
-    <p class="note-time" data-start="7:33" data-end="7:40">7:33–7:40 · 约 7 秒</p>
+    <p class="note-time" data-start="8:24" data-end="8:31">8:24–8:31 · 约 7 秒</p>
     <p class="note-say">我的汇报到这里，恳请各位老师批评指正，谢谢！</p>
     <ul class="note-cues">
       <li>说完鞠躬或点头致意，停在本页等待提问，不要立即切走。</li>
