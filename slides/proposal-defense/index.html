@@ -1176,13 +1176,12 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   <header class="slide-header"><span class="badge">03</span><h2>关键设计二：多模态模板生成与闭环维护</h2><span class="section-label">研究内容与方案</span></header>
   <div class="header-rule"></div>
   <div class="skyline" aria-hidden="true"></div>
-  <div class="s11-steps" aria-label="模板维护六步流程">
+  <div class="s11-steps" aria-label="模板维护五步流程">
     <div class="s11-step"><b>1</b><span>定时失效检测</span></div>
     <div class="s11-step"><b>2</b><span>双通道页面分析</span></div>
     <div class="s11-step"><b>3</b><span>多模态生成模板</span></div>
     <div class="s11-step"><b>4</b><span>结构校验与回放</span></div>
-    <div class="s11-step"><b>5</b><span>人工确认</span></div>
-    <div class="s11-step"><b>6</b><span>发布与版本分发</span></div>
+    <div class="s11-step"><b>5</b><span>订阅发布与版本</span></div>
   </div>
   <div class="layer">
     <article class="card s11-card" style="left:48px">
@@ -1192,7 +1191,7 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     </article>
     <article class="card s11-card" style="left:341px">
       <span class="ico"><svg class="icon"><use href="#i-check-sq"/></svg></span>
-      <h3>候选隔离，发布前多重闸门</h3>
+      <h3>发布前多重闸门</h3>
       <p>结构校验 → 选择器有效性检查 → 样本回放测试 → 订阅发布，把错误挡在发布之前。</p>
     </article>
     <article class="card s11-card" style="left:634px">
@@ -1204,10 +1203,10 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   </div>
   <aside class="notes">
     <p class="note-time" data-start="4:35" data-end="5:11">4:35–5:11 · 约 36 秒</p>
-    <p class="note-say">关键设计二是多模态模板生成与闭环维护，六步流程：定时失效检测、双通道页面分析、生成模板、校验回放、人工确认、发布分发。核心是“截图看布局，源码定选择器”，用户端插件上报分段截图和瘦身DOM源码，双通道互补降低模型误判。候选模板与线上隔离，发布前经过结构校验、选择器有效性检查、样本回放测试，再到订阅发布，把错误挡在发布之前，异常可版本回滚；用户也能提交HTML与截图生成自定义模板并对话修改。</p>
+    <p class="note-say">关键设计二是多模态模板生成与闭环维护，五步流程：定时失效检测、双通道页面分析、生成模板、校验回放、订阅发布。核心是“截图看布局，源码定选择器”，用户端插件上报分段截图和瘦身DOM源码，双通道互补降低模型误判。发布前经过结构校验、选择器有效性检查、样本回放测试，再到订阅发布，把错误挡在发布之前，异常可版本回滚；用户也能提交HTML与截图生成自定义模板并对话修改。</p>
     <ul class="note-cues">
-      <li>沿顶部六步箭头从左到右走一遍，不每步停留。</li>
-      <li>重点讲三个卡片标题：“截图看布局，源码定选择器”“候选隔离，多重闸门”“版本管理与自定义模板”。</li>
+      <li>沿顶部五步箭头从左到右走一遍，不每步停留。</li>
+      <li>重点讲三个卡片标题：“截图看布局，源码定选择器”“发布前多重闸门”“版本管理与自定义模板”。</li>
     </ul>
   </aside>
 </section>
@@ -1305,7 +1304,7 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
       <div class="s14-step"><b>自用导出</b><span>完成CSV/Excel导出</span></div>
       <div class="s14-step"><b>模板订阅</b><span>打通订阅更新流程</span></div>
       <div class="s14-step"><b>自然语言筛选</b><span>意图理解+Schema执行</span></div>
-      <div class="s14-step"><b>自动维护</b><span>失效检测+候选模板</span></div>
+      <div class="s14-step"><b>自动维护</b><span>失效检测+回放测试</span></div>
     </div>
     <article class="card s14-card" style="left:48px;top:190px">
       <h3>用户端</h3>
@@ -1464,7 +1463,7 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
       <p>以“自然语言→结构化筛选条件”替代复杂筛选面板；意图理解由用户端模型完成，采集执行由代码完成。</p>
     </article>
     <div class="s17-tags">
-      <span>最小权限声明</span><span>本地存储与处理</span><span>候选未确认不发布</span><span>Git版本管理</span><span>文档与代码同步</span>
+      <span>最小权限声明</span><span>本地存储与处理</span><span>回放未通过不发布</span><span>Git版本管理</span><span>文档与代码同步</span>
     </div>
   </div>
   <aside class="notes">
@@ -1472,7 +1471,7 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     <p class="note-say">预期交付可运行系统、完整过程文档和不少于10000字的毕业论文。创新点有三：形态创新，将模板化采集与自然语言筛选收敛到轻量级浏览器插件，插件上报样本、服务端维护模板、订阅下发形成闭环；机制创新，将模板维护升级为“失效检测—页面分析—模板生成—回放测试—发布”的生命周期闭环；交互创新，以自然语言到结构化筛选条件的受控转换替代复杂筛选面板，意图理解由用户端模型完成，采集执行由代码完成。</p>
     <ul class="note-cues">
       <li>左侧三项交付成果快速带过；右侧三点创新是评委提问高频区，语速放慢。</li>
-      <li>底部质量保障五个标签可只点出“最小权限”“候选未确认不发布”“Git 版本管理”。</li>
+      <li>底部质量保障五个标签可只点出“最小权限”“回放未通过不发布”“Git 版本管理”。</li>
     </ul>
   </aside>
 </section>
