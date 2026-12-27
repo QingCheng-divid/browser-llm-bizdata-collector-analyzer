@@ -43,6 +43,6 @@
 ## 答辩演示（GitHub Pages）
 
 - 开题答辩：<https://qingcheng-divid.github.io/browser-llm-bizdata-collector-analyzer/slides/proposal-defense/>
-  - 18 页 HTML 演示，与 `01开题报告.pptx` 逐页对应，页面内可按 `O` 总览、`N` 查看讲稿、`F` 全屏。
+  - 18 页 HTML 演示，页面内可按 `O` 总览、`N` 查看讲稿、`F` 全屏。
   - 配套讲稿：[docs/金理炫-05-开题答辩讲稿.md](docs/金理炫-05-开题答辩讲稿.md)（含时间分配与预设问答）。
 - 论文答辩：<https://qingcheng-divid.github.io/browser-llm-bizdata-collector-analyzer/slides/thesis-defense/>
