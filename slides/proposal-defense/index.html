@@ -1014,17 +1014,15 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
       <ul>
         <li>不采集竞品数据</li>
         <li>不采集买家个人信息</li>
-        <li>不破解验证码或滑块</li>
-        <li>不使用代理池绕过风控</li>
       </ul>
     </article>
   </div>
   <aside class="notes">
     <p class="note-time" data-start="2:24" data-end="2:56">2:24–2:56 · 约 32 秒</p>
-    <p class="note-say">总体目标是以1688店铺后台商品列表页为首期对象，构建“用户端插件＋模板维护服务”的商务数据采集与分析系统，模板格式预留多平台扩展能力。系统分两部分：用户端插件负责模板与订阅、采集与存储、数据分析和页面采集与上报；模板维护服务负责模板生产与模板运维。边界上只采集本人已登录店铺的经营数据，坚持最小权限、本地处理与限速访问，不采竞品和买家个人信息，不破解验证码或滑块，也不用代理池绕过风控。</p>
+    <p class="note-say">总体目标是以1688店铺后台商品列表页为首期对象，构建“用户端插件＋模板维护服务”的商务数据采集与分析系统，模板格式预留多平台扩展能力。系统分两部分：用户端插件负责模板与订阅、采集与存储、数据分析和页面采集与上报；模板维护服务负责模板生产与模板运维。边界上只采集本人已登录店铺的经营数据，坚持最小权限、本地处理与限速访问，不采竞品和买家个人信息，遇到验证码或滑块时由用户端人工介入。</p>
     <ul class="note-cues">
       <li>左侧两个编号快速对应“用户端插件、模板维护服务”，强调是“两部分”而不是三部分。</li>
-      <li>主动讲清“明确不做”的四条边界，这是评委关注的合规点。</li>
+      <li>主动讲清“明确不做”的两条边界，并说明遇到验证码或滑块时由用户端人工介入，这是评委关注的合规点。</li>
     </ul>
   </aside>
 </section>
@@ -1047,12 +1045,12 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     <span class="s8-sub">模板订阅</span>
     <span class="s8-swap" aria-hidden="true">⇄</span>
     <article class="card s8-right">
-      <header>模板维护服务（Hermes 平台）</header>
+      <header>模板维护服务（服务端智能体平台）</header>
       <div class="s8-rows">
         <div class="s8-row"><span class="s8-tag">模板生产</span><p>接收上报、截图+源码联合分析、生成模板</p></div>
         <div class="s8-row"><span class="s8-tag">质量闸门</span><p>结构校验、选择器检查、样本回放</p></div>
-        <div class="s8-row"><span class="s8-tag">模板运维</span><p>cron失效检测、版本管理</p></div>
-        <div class="s8-row"><span class="s8-tag">知识沉淀</span><p>Skill沉淀维护流程、知识与踩坑记录</p></div>
+        <div class="s8-row"><span class="s8-tag">模板运维</span><p>定时失效检测、版本管理</p></div>
+        <div class="s8-row"><span class="s8-tag">知识沉淀</span><p>技能机制沉淀维护流程、知识与经验</p></div>
       </div>
     </article>
     <div class="s8-banner">
@@ -1062,7 +1060,7 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   </div>
   <aside class="notes">
     <p class="note-time" data-start="2:56" data-end="3:34">2:56–3:34 · 约 38 秒</p>
-    <p class="note-say">总体架构是“一端一服务”。左边用户端插件基于Chrome Manifest V3，有四个模块：模板与订阅负责模板加载、校验与更新；采集与存储负责分页、等待、断点续传、去重和导出；数据分析负责自然语言筛选与对话式分析；页面采集与上报负责分段截图、HTML瘦身和HTTP上报。右边模板维护服务运行在Hermes平台，包括模板生产、质量闸门、模板运维和知识沉淀，通过模板订阅与插件端协同。底部是大模型分工：服务端多模态模型负责模板生成与维护，用户端自选模型负责意图理解及模板失效时的字段模糊定位兜底。</p>
+    <p class="note-say">总体架构是“一端一服务”。左边用户端插件基于Chrome Manifest V3，有四个模块：模板与订阅负责模板加载、校验与更新；采集与存储负责分页、等待、断点续传、去重和导出；数据分析负责自然语言筛选与对话式分析；页面采集与上报负责分段截图、HTML瘦身和HTTP上报。右边模板维护服务运行在服务端智能体平台，包括模板生产、质量闸门、模板运维和知识沉淀，通过模板订阅与插件端协同。底部是大模型分工：服务端多模态模型负责模板生成与维护，用户端自选模型负责意图理解及模板失效时的字段模糊定位兜底。</p>
     <ul class="note-cues">
       <li>左→右：先点用户端四个功能模块，再讲模板维护服务的四行职责，最后回到中间“模板订阅”。</li>
       <li>强调底部“大模型分工”：服务端多模态模型生成与维护模板，用户端自选模型负责意图理解与失效兜底。</li>
@@ -1094,7 +1092,7 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     </article>
     <article class="card s9-card" style="left:488px;top:218px">
       <div class="head"><span class="n">05</span><h3>系统实现、测试与验证</h3></div>
-      <p>完成两端编码、集成与部署；设计≥30个测试用例，开展单元、集成、端到端测试与真实店铺验收。</p>
+      <p>完成用户端插件与模板维护服务的编码、集成与部署；设计≥30个测试用例，开展单元、集成、端到端测试与真实店铺验收。</p>
     </article>
     <p class="s9-label">预期量化指标</p>
     <div class="s9-stats">
@@ -1246,12 +1244,12 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     </article>
     <article class="card s12-bottom" style="left:638px;width:274px">
       <span class="pill">异常兜底</span>
-      <p>模型不可用时手动筛选；模板失效时由自选模型做字段模糊定位</p>
+      <p>模板失效时由自选模型做字段模糊定位</p>
     </article>
   </div>
   <aside class="notes">
     <p class="note-time" data-start="5:11" data-end="5:39">5:11–5:39 · 约 28 秒</p>
-    <p class="note-say">关键设计三是自然语言筛选与对话式分析。用户说“最近30天卖不动、库存还很多”，用户自选大模型在客户端理解意图，把它转成受约束条件，如销量不高于阈值X且库存不低于阈值Y，经Schema校验后交给确定性代码在本地执行，结果稳定可复现，并可结合上下文继续追问。模型不可用时可以手动筛选；模板失效时由自选模型做字段模糊定位。</p>
+    <p class="note-say">关键设计三是自然语言筛选与对话式分析。用户说“最近30天卖不动、库存还很多”，用户自选大模型在客户端理解意图，把它转成受约束条件，如销量不高于阈值X且库存不低于阈值Y，经Schema校验后交给确定性代码在本地执行，结果稳定可复现，并可结合上下文继续追问。模板失效时由自选模型做字段模糊定位。</p>
     <ul class="note-cues">
       <li>先念左上示例，再沿中间五步链路讲到“筛选与对话分析”。</li>
       <li>强调意图理解由用户自选大模型完成，执行与筛选由确定性代码完成；底部三个场景快速带过。</li>
@@ -1278,13 +1276,13 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     <div class="s13-row" style="top:298px">
       <h3>03 自然语言转换与易用合规兼顾</h3>
       <p>用户口语存在歧义、省略和模糊表达；模型输出格式与值域不稳定；安装、配置与异常处理门槛高。</p>
-      <strong>受约束条件Schema + 输出校验 + 歧义澄清 + 手动兜底；简化交互并明确最小权限边界。</strong>
+      <strong>受约束条件Schema + 输出校验 + 歧义澄清；简化交互并明确最小权限边界。</strong>
     </div>
     <div class="s13-note">核心原则：大模型承担低频生成与意图理解；高频采集执行与筛选由确定性代码完成。</div>
   </div>
   <aside class="notes">
     <p class="note-time" data-start="5:39" data-end="6:12">5:39–6:12 · 约 33 秒</p>
-    <p class="note-say">这页把前面的设计收束为三个关键问题：一是模板的表达、校验与闭环维护，用模板DSL加JSON Schema校验，截图看布局、源码定选择器，再靠样本回放和版本回滚兜底；二是插件端长流程采集稳定性，用可恢复任务状态、断点续传、限速重试与结果去重，异常后继续并核对结果；三是自然语言转换与易用合规兼顾，用受约束Schema、输出校验、歧义澄清与手动兜底，同时简化交互、明确最小权限边界。核心原则是大模型负责低频生成与意图理解，高频执行与筛选交给确定性代码。</p>
+    <p class="note-say">这页把前面的设计收束为三个关键问题：一是模板的表达、校验与闭环维护，用模板DSL加JSON Schema校验，截图看布局、源码定选择器，再靠样本回放和版本回滚兜底；二是插件端长流程采集稳定性，用可恢复任务状态、断点续传、限速重试与结果去重，异常后继续并核对结果；三是自然语言转换与易用合规兼顾，用受约束Schema、输出校验与歧义澄清，同时简化交互、明确最小权限边界。核心原则是大模型负责低频生成与意图理解，高频执行与筛选交给确定性代码。</p>
     <ul class="note-cues">
       <li>这是对第 10–12 页的收束，语速可以稍快，逐行点“问题—应对”。</li>
       <li>结尾重读底部“核心原则”，与第 6 页“一端一服务”切入点呼应。</li>
@@ -1312,7 +1310,7 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
     </article>
     <article class="card s14-card" style="left:490px;top:190px">
       <h3>服务端</h3>
-      <p>Hermes智能体平台；api_server接收上报；Skill沉淀维护流程；cron定时检测；视觉模型看布局、OCR兜底，源码定选择器。</p>
+      <p>智能体平台；服务端接口接收上报；技能机制沉淀维护流程；定时任务检测；视觉模型看布局、OCR兜底，源码定选择器。</p>
     </article>
     <article class="card s14-card" style="left:48px;top:312px">
       <h3>大模型</h3>
@@ -1325,7 +1323,7 @@ body.clean #hud,body.clean #progress,body.clean #toast{display:none!important}
   </div>
   <aside class="notes">
     <p class="note-time" data-start="6:12" data-end="6:54">6:12–6:54 · 约 42 秒</p>
-    <p class="note-say">技术路线按“文献与需求调研→模板模型与插件采集原型→多模态模板生成与闭环维护→自然语言筛选与对话式分析→系统测试与验收”推进，并分五个MVP阶段迭代：采集通道验证、自用导出、模板订阅、自然语言筛选和自动维护。技术选型上，用户端用Chrome Manifest V3加原生HTML/CSS/JS，兼容Chrome 110以上；服务端基于Hermes平台，cron定时检测，视觉模型看布局、源码定选择器；大模型由服务商多模态模型负责模板生成与维护，用户自选模型负责客户端意图理解与失效兜底；接口通过POST /template-collect上报截图与HTML片段，模板和筛选条件都做Schema校验。</p>
+    <p class="note-say">技术路线按“文献与需求调研→模板模型与插件采集原型→多模态模板生成与闭环维护→自然语言筛选与对话式分析→系统测试与验收”推进，并分五个MVP阶段迭代：采集通道验证、自用导出、模板订阅、自然语言筛选和自动维护。技术选型上，用户端用Chrome Manifest V3加原生HTML/CSS/JS，兼容Chrome 110以上；服务端基于智能体平台，定时任务检测，视觉模型看布局、源码定选择器；大模型由服务商多模态模型负责模板生成与维护，用户自选模型负责客户端意图理解与失效兜底；接口通过POST /template-collect上报截图与HTML片段，模板和筛选条件都做Schema校验。</p>
     <ul class="note-cues">
       <li>先读顶部“总体路线”，再从左到右点五个 MVP 阶段；不要逐字念每张技术选型卡。</li>
       <li>四张技术选型卡按“用户端—服务端—大模型—数据与接口”点出关键词，评委追问时再回看。</li>
